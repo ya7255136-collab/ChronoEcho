@@ -42,28 +42,6 @@ public final class ClientForgeEvents {
         ZoneSelectMode.renderHud(event.getGuiGraphics(), Minecraft.getInstance());
     }
 
-    /** 阶段 96：暂停菜单（游戏菜单）加“视频文件夹”（直接打开 .minecraft/chronoecho/videos/，拖视频进去即可）和“视频管理”（列表里删除）。 */
-    @SubscribeEvent
-    public static void onScreenInit(net.minecraftforge.client.event.ScreenEvent.Init.Post event) {
-        if (!(event.getScreen() instanceof net.minecraft.client.gui.screens.PauseScreen)) {
-            return;
-        }
-        event.addListener(net.minecraft.client.gui.components.Button.builder(
-                        net.minecraft.network.chat.Component.translatable("chronoecho.gui.video_pause_folder"), b -> {
-                            java.io.File dir = com.feiyu.chronoecho.client.video.VideoClientManager.videosDir();
-                            dir.mkdirs();
-                            try {
-                                net.minecraft.Util.getPlatform().openFile(dir);
-                            } catch (Throwable ignored) {
-                            }
-                        }).bounds(6, 6, 96, 20).build());
-        event.addListener(net.minecraft.client.gui.components.Button.builder(
-                        net.minecraft.network.chat.Component.translatable("chronoecho.gui.video_pause_library"), b ->
-                                Minecraft.getInstance().setScreen(
-                                        new com.feiyu.chronoecho.client.screen.VideoLibraryScreen()))
-                .bounds(106, 6, 96, 20).build());
-    }
-
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ZoneSelectMode.cancel();
