@@ -91,6 +91,28 @@ public final class NetworkHandler {
                 com.feiyu.chronoecho.network.packet.VideoSettingsPacket::encode,
                 com.feiyu.chronoecho.network.packet.VideoSettingsPacket::decode,
                 com.feiyu.chronoecho.network.packet.VideoSettingsPacket::handle);
+        // 阶段 98：服务器 → 客户端传输视频文件（客户端缺文件时请求）
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoFileRequestPacket.class,
+                com.feiyu.chronoecho.network.packet.VideoFileRequestPacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoFileRequestPacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoFileRequestPacket::handle);
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoFileChunkPacket.class,
+                com.feiyu.chronoecho.network.packet.VideoFileChunkPacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoFileChunkPacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoFileChunkPacket::handle);
+        // 阶段 98：玩家本地有、服务器没有的视频 → 玩家上传给服务器，再由服务器发给其他玩家
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoFileUploadRequestPacket.class,
+                com.feiyu.chronoecho.network.packet.VideoFileUploadRequestPacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoFileUploadRequestPacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoFileUploadRequestPacket::handle);
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoFileUploadChunkPacket.class,
+                com.feiyu.chronoecho.network.packet.VideoFileUploadChunkPacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoFileUploadChunkPacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoFileUploadChunkPacket::handle);
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoFileAvailablePacket.class,
+                com.feiyu.chronoecho.network.packet.VideoFileAvailablePacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoFileAvailablePacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoFileAvailablePacket::handle);
     }
 
     public static void sendToPlayer(ServerPlayer player, Object message) {

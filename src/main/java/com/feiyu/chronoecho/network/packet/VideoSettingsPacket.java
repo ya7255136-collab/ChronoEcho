@@ -27,9 +27,11 @@ public final class VideoSettingsPacket {
     public final int wallH;
     /** 面向的方向：0 = 南(+Z)，1 = 北(-Z)，2 = 东(+X)，3 = 西(-X)。 */
     public final int wallFacing;
+    /** 阶段 97：倍速（百分比 75/100/125）。 */
+    public final int speed;
 
     public VideoSettingsPacket(BlockPos pos, String name, boolean playing, long playheadMs, long epochMs, int volume,
-                               boolean loop, int wallCx, int wallCy, int wallCz, int wallW, int wallH, int wallFacing) {
+                               boolean loop, int wallCx, int wallCy, int wallCz, int wallW, int wallH, int wallFacing, int speed) {
         this.pos = pos;
         this.name = name == null ? "" : name;
         this.playing = playing;
@@ -43,6 +45,7 @@ public final class VideoSettingsPacket {
         this.wallW = wallW;
         this.wallH = wallH;
         this.wallFacing = wallFacing;
+        this.speed = speed <= 0 ? 100 : speed;
     }
 
     public static void encode(VideoSettingsPacket message, FriendlyByteBuf buffer) {
@@ -59,13 +62,14 @@ public final class VideoSettingsPacket {
         buffer.writeVarInt(message.wallW);
         buffer.writeVarInt(message.wallH);
         buffer.writeVarInt(message.wallFacing);
+        buffer.writeVarInt(message.speed);
     }
 
     public static VideoSettingsPacket decode(FriendlyByteBuf buffer) {
         return new VideoSettingsPacket(buffer.readBlockPos(), buffer.readUtf(128), buffer.readBoolean(),
                 buffer.readLong(), buffer.readLong(), buffer.readVarInt(), buffer.readBoolean(),
                 buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(),
-                buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt());
+                buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt());
     }
 
     public static void handle(VideoSettingsPacket message, Supplier<NetworkEvent.Context> contextSupplier) {

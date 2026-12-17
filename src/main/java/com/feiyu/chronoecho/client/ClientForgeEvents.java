@@ -52,8 +52,17 @@ public final class ClientForgeEvents {
         com.feiyu.chronoecho.client.video.VideoClientManager.clearAll();
     }
 
+    private static boolean videoWarmed;
+
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+        // 阶段 97：进世界时后台预热 FFmpeg 原生库（解码视频用），把解压/加载提前到加载阶段。
+        if (!videoWarmed) {
+            videoWarmed = true;
+            Thread warmup = new Thread(com.feiyu.chronoecho.client.video.VideoPlayer::warmup, "chronoecho-warmup");
+            warmup.setDaemon(true);
+            warmup.start();
+        }
         com.feiyu.chronoecho.client.replay.ProjectionClientManager.clearAll();
         com.feiyu.chronoecho.client.video.VideoClientManager.clearAll();
         Minecraft.getInstance().execute(ReplayResumeState::beginRestore);

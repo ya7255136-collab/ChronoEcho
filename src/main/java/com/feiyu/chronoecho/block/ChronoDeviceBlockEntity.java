@@ -30,6 +30,10 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
     private long videoStartEpochMs;
     private int videoVolume = 80;
     private boolean videoLoop;
+    /** 阶段 97：倍速，百分比（75 / 100 / 125）。 */
+    private int videoSpeed = 100;
+    /** 阶段 97（final64）：视频片长（毫秒），由客户端解码后告知；0 = 未知。 */
+    private long videoDurationMs;
     /** 阶段 95：视频播放范围（一面竖直的墙）：中心方块坐标、宽高（格）、面向 0=南(+Z) 1=北(-Z) 2=东(+X) 3=西(-X)。 */
     private int wallCx;
     private int wallCy;
@@ -89,6 +93,10 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
     public long getVideoStartEpochMs() { return videoStartEpochMs; }
     public void setVideoStartEpochMs(long ms) { this.videoStartEpochMs = ms; setChanged(); }
     public int getVideoVolume() { return videoVolume; }
+    public int getVideoSpeed() { return videoSpeed <= 0 ? 100 : videoSpeed; }
+    public long getVideoDurationMs() { return videoDurationMs; }
+    public void setVideoDurationMs(long ms) { this.videoDurationMs = Math.max(0, ms); setChanged(); }
+    public void setVideoSpeed(int percent) { this.videoSpeed = Math.max(25, Math.min(400, percent)); setChanged(); }
     public void setVideoVolume(int volume) { this.videoVolume = Math.max(0, Math.min(100, volume)); setChanged(); }
     public boolean isVideoLoop() { return videoLoop; }
     public void setVideoLoop(boolean loop) { this.videoLoop = loop; setChanged(); }
@@ -126,9 +134,17 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
         this.projRangeMaxZ = tag.getInt("ProjRangeMaxZ");
         this.projectionReverse = tag.getBoolean("ProjReverse");
         this.videoName = tag.getString("VideoName");
-        this.videoPlaying = tag.getBoolean("VideoPlaying");
-        this.videoPlayheadMs = tag.getLong("VideoPlayheadMs");
+        // 阶段 97：播放状态不跨存档保留。投影仪“在播放”时服务器按挂钟时间算播放位置；
+        // 若存档里还留着 playing=true，关游戏这段时间也会被算进去（上一局放了 10 分钟 → 再进来就从 600 秒开始/直接越过片长）。
+        // 读档时一律按“暂停”处理，停在存档里记的位置；真正的播放由投影仪（方块实体）的播放状态驱动。
+        this.videoPlaying = false;
+        this.videoPlayheadMs = Math.max(0, tag.getLong("VideoPlayheadMs"));
         this.videoStartEpochMs = tag.getLong("VideoStartMs");
+        this.videoDurationMs = Math.max(0, tag.getLong("VideoDuration"));
+        if (this.videoDurationMs > 0 && this.videoPlayheadMs > this.videoDurationMs) {
+            this.videoPlayheadMs = this.videoDurationMs;
+        }
+        this.videoSpeed = Math.max(25, Math.min(400, tag.getInt("VideoSpeed") <= 0 ? 100 : tag.getInt("VideoSpeed")));
         this.videoVolume = tag.contains("VideoVolume") ? tag.getInt("VideoVolume") : 80;
         this.videoLoop = tag.getBoolean("VideoLoop");
         this.wallCx = tag.getInt("WallCx");
@@ -159,6 +175,8 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
         tag.putBoolean("VideoPlaying", videoPlaying);
         tag.putLong("VideoPlayheadMs", videoPlayheadMs);
         tag.putLong("VideoStartMs", videoStartEpochMs);
+        tag.putInt("VideoSpeed", videoSpeed);
+        tag.putLong("VideoDuration", videoDurationMs);
         tag.putInt("VideoVolume", videoVolume);
         tag.putBoolean("VideoLoop", videoLoop);
         tag.putInt("WallCx", wallCx);

@@ -323,7 +323,7 @@
   "chronoecho.gui.video_state_paused": "Paused",
   "chronoecho.gui.video_state_none": "No video selected",
   "chronoecho.gui.video_now": "Now: %s (%s)",
-  "chronoecho.gui.video_volume_line": "Volume: %s%%  Loop: %s",
+  "chronoecho.gui.video_volume_line": "Volume: %s%%  Loop: %s  Speed: %s",
   "chronoecho.gui.video_loop_on": "on",
   "chronoecho.gui.video_loop_off": "off",
   "chronoecho.gui.video_wall_line": "Wall: %s x %s  facing %s  center %s, %s, %s",
@@ -350,5 +350,7 @@
   "chronoecho.gui.video_deleted": "Deleted: %s",
   "chronoecho.gui.video_delete_failed": "Delete failed (may be playing): %s",
   "chronoecho.gui.zone_wall_block_needed": "Aim at a block surface (the video wall must be attached to a wall)",
-  "chronoecho.msg.video_wall_no_block": "The video wall must be attached to blocks: aim at a wall and select again"
+  "chronoecho.msg.video_wall_no_block": "The video wall must be attached to blocks: aim at a wall and select again",
+  "chronoecho.gui.video_resume": "Resume",
+  "chronoecho.gui.video_speed": "Speed"
 }

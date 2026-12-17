@@ -20,6 +20,9 @@ public final class VideoActionPacket {
     public static final int VOL_UP = 3;
     public static final int VOL_DOWN = 4;
     public static final int LOOP = 5;
+    public static final int SPEED = 6;
+    /** 客户端告知片长（name = 毫秒数），服务器用来夹住播放位置、判断“播完了”。 */
+    public static final int DURATION = 7;
 
     public final BlockPos pos;
     public final int action;

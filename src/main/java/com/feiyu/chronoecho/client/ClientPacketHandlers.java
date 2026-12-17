@@ -120,4 +120,17 @@ public final class ClientPacketHandlers {
     public static void onVideoSettings(com.feiyu.chronoecho.network.packet.VideoSettingsPacket message) {
         com.feiyu.chronoecho.client.video.VideoClientManager.onSettings(message);
     }
+
+    public static void onVideoFileChunk(com.feiyu.chronoecho.network.packet.VideoFileChunkPacket message) {
+        com.feiyu.chronoecho.client.video.VideoClientManager.onFileChunk(message.name, message.total, message.offset,
+                message.data);
+    }
+
+    public static void onVideoFileUploadRequest(com.feiyu.chronoecho.network.packet.VideoFileUploadRequestPacket message) {
+        com.feiyu.chronoecho.client.video.VideoClientManager.onUploadRequest(message.name);
+    }
+
+    public static void onVideoFileAvailable(com.feiyu.chronoecho.network.packet.VideoFileAvailablePacket message) {
+        com.feiyu.chronoecho.client.video.VideoClientManager.onFileAvailable(message.name);
+    }
 }

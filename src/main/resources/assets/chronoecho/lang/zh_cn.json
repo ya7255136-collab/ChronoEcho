@@ -323,7 +323,7 @@
   "chronoecho.gui.video_state_paused": "已暂停",
   "chronoecho.gui.video_state_none": "未选择视频",
   "chronoecho.gui.video_now": "当前：%s（%s）",
-  "chronoecho.gui.video_volume_line": "音量：%s%%　循环：%s",
+  "chronoecho.gui.video_volume_line": "音量：%s%%　循环：%s　倍速：%s",
   "chronoecho.gui.video_loop_on": "开",
   "chronoecho.gui.video_loop_off": "关",
   "chronoecho.gui.video_wall_line": "播放范围：%s × %s 格　朝向：%s　中心：%s, %s, %s",
@@ -350,5 +350,7 @@
   "chronoecho.gui.video_deleted": "已删除：%s",
   "chronoecho.gui.video_delete_failed": "删除失败（可能正在播放）：%s",
   "chronoecho.gui.zone_wall_block_needed": "请用准星对准方块表面（视频墙要贴在一面墙上）",
-  "chronoecho.msg.video_wall_no_block": "视频播放范围需要贴着方块：请用准星对准一面墙再选"
+  "chronoecho.msg.video_wall_no_block": "视频播放范围需要贴着方块：请用准星对准一面墙再选",
+  "chronoecho.gui.video_resume": "继续",
+  "chronoecho.gui.video_speed": "倍速"
 }

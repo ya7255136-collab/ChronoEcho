@@ -27,6 +27,7 @@ public final class VideoScreen extends Screen {
     private final List<String> files = new ArrayList<>();
     private String notice = "";
     private int page;
+    private Button pauseButton;
 
     public VideoScreen(DeviceScreenDataPacket data) {
         super(Component.translatable("chronoecho.gui.video_title"));
@@ -78,8 +79,7 @@ public final class VideoScreen extends Screen {
                     .bounds(left + 288, rowY, 40, 12).build());
         }
         int yb = top + 164;
-        addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_pause"),
-                        b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.PAUSE, "")))
+        pauseButton = addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_pause"), b -> togglePlayPause())
                 .bounds(left, yb, 50, 18).build());
         addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_stop"),
                         b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.STOP, "")))
@@ -93,6 +93,15 @@ public final class VideoScreen extends Screen {
         addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_loop"),
                         b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.LOOP, "")))
                 .bounds(left + 224, yb, 54, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("0.75"),
+                        b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.SPEED, "75")))
+                .bounds(left + 282, yb, 30, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("1"),
+                        b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.SPEED, "100")))
+                .bounds(left + 314, yb, 22, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("1.25"),
+                        b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.SPEED, "125")))
+                .bounds(left + 338, yb, 34, 18).build());
         int yb2 = yb + 22;
         addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.storage_prev"), b -> {
             this.page = Math.max(0, this.page - 1);
@@ -130,6 +139,30 @@ public final class VideoScreen extends Screen {
                 .bounds(left + 100, yb3, 96, 18).build());
     }
 
+    private void togglePlayPause() {
+        VideoClientManager.State st = VideoClientManager.get(data.pos);
+        if (st == null || st.name.isEmpty()) {
+            return;
+        }
+        if (st.playing) {
+            NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.PAUSE, ""));
+        } else {
+            NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.PLAY, st.name));
+        }
+    }
+
+    private static String speedLabel(int speed) {
+        return speed == 75 ? "0.75×" : speed == 125 ? "1.25×" : "1×";
+    }
+
+    private void updateLabels() {
+        VideoClientManager.State st = VideoClientManager.get(data.pos);
+        boolean playing = st != null && st.playing;
+        if (pauseButton != null) {
+            pauseButton.setMessage(Component.translatable(playing ? "chronoecho.gui.video_pause" : "chronoecho.gui.video_resume"));
+        }
+    }
+
     private void deleteVideo(String name) {
         VideoClientManager.stopForFile(name);
         File file = new File(VideoClientManager.videosDir(), name);
@@ -163,6 +196,7 @@ public final class VideoScreen extends Screen {
         int top = top();
         graphics.drawString(this.font, this.title, this.width / 2 - this.font.width(this.title) / 2, top, 0x66E0FF);
         VideoClientManager.State state = VideoClientManager.get(data.pos);
+        updateLabels();
         String now = state == null ? "" : state.name;
         int pages = Math.max(1, (files.size() + ROWS - 1) / ROWS);
         int page = Math.max(0, Math.min(this.page, pages - 1));
@@ -188,7 +222,8 @@ public final class VideoScreen extends Screen {
         y += 12;
         if (state != null) {
             graphics.drawString(this.font, Component.translatable("chronoecho.gui.video_volume_line", state.volume,
-                    Component.translatable(state.loop ? "chronoecho.gui.video_loop_on" : "chronoecho.gui.video_loop_off").getString()),
+                    Component.translatable(state.loop ? "chronoecho.gui.video_loop_on" : "chronoecho.gui.video_loop_off").getString(),
+                    speedLabel(state.speed)),
                     left + 2, y, 0xC0C0C0);
             y += 12;
             if (state.wallW > 0 && state.wallH > 0) {
