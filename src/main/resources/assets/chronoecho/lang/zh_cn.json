@@ -1,0 +1,310 @@
+{
+  "itemGroup.chronoecho": "时空记录",
+  "block.chronoecho.recording_core": "时空记录核心",
+  "block.chronoecho.replay_terminal": "回放终端",
+  "block.chronoecho.region_expander": "区域扩展器",
+  "block.chronoecho.chrono_storage": "时空存储器",
+  "block.chronoecho.holographic_projector": "投影仪",
+  "chronoecho.gui.core_title": "时空记录 - 记录核心",
+  "chronoecho.gui.region_id": "区域：#%s",
+  "chronoecho.gui.state": "状态：%s",
+  "chronoecho.gui.core_pos": "核心：%s, %s, %s",
+  "chronoecho.gui.bounds": "范围：[%s, %s, %s] .. [%s, %s, %s]",
+  "chronoecho.gui.start": "开始记录",
+  "chronoecho.gui.pause": "暂停",
+  "chronoecho.gui.resume": "恢复",
+  "chronoecho.gui.stop": "停止",
+  "chronoecho.gui.show_boundary": "显示边界",
+  "chronoecho.gui.close": "关闭",
+  "chronoecho.state.not_started": "未启动"
+,"chronoecho.state.none": "未绑定",
+  "chronoecho.state.recording": "记录中",
+  "chronoecho.state.paused": "已暂停",
+  "chronoecho.state.stopped": "已停止",
+  "chronoecho.state.storage_error": "存储异常",
+  "chronoecho.gui.replay_title": "时空记录 - 回放终端",
+  "chronoecho.gui.replay_play": "播放/暂停",
+  "chronoecho.gui.replay_speed": "速度",
+  "chronoecho.gui.replay_close": "退出回放"
+,"chronoecho.gui.replay_world_hint": "按 ESC 关闭界面 → 世界里边走边看（回放继续播放）；再次右键回放终端可回到此界面",
+  "chronoecho.gui.replay_loading": "正在加载历史……",
+  "chronoecho.gui.replay_region": "区域 #%s  （%s）",
+  "chronoecho.gui.replay_time": "时间 %s  [%s..%s]  速度 %s",
+  "chronoecho.gui.replay_stats": "事件=%s 快照=%s 覆盖段=%s %s",
+  "chronoecho.gui.replay_play_state": "状态：%s · %s"
+,"chronoecho.gui.replay_world_hint_short": "按 ESC 关闭界面 → 可边走边看，回放继续播放",
+  "chronoecho.gui.replay_state_playing": "播放中",
+  "chronoecho.gui.replay_state_paused": "已暂停",
+  "chronoecho.msg.no_region": "此回放终端附近没有可用的记录区域。"
+  ,"chronoecho.gui.replay_camera": "镜头"
+  ,"chronoecho.gui.replay_track": "追踪"
+  ,"chronoecho.gui.replay_blocks": "方块"
+  ,"chronoecho.gui.replay_entities": "实体"
+  ,"chronoecho.gui.replay_camera_state": "镜头：%s  方块=%s  实体=%s"
+  ,"chronoecho.gui.replay_camera_mode.free": "自由"
+  ,"chronoecho.gui.replay_camera_mode.follow": "跟随"
+  ,"chronoecho.gui.replay_camera_mode.third_person": "第三人称"
+  ,"chronoecho.gui.replay_camera_mode.first_person": "第一人称"
+  ,"chronoecho.gui.replay_camera_mode.top": "俯视"
+  ,"chronoecho.gui.replay_camera_mode.fixed": "固定"
+  ,"chronoecho.gui.replay_in_gap": "当前时间处于记录缺口，回放已隐藏"
+  ,"chronoecho.gui.replay_room_create": "创建房间"
+  ,"chronoecho.gui.replay_room_join": "加入房间"
+  ,"chronoecho.gui.replay_room_leave": "离开房间"
+  ,"chronoecho.gui.replay_room_state": "同步房间 #%s 成员=%s（%s）"
+  ,"chronoecho.msg.sync_created": "已创建同步观影房间 #%s"
+,"chronoecho.msg.sync_joined": "已加入同步观影房间 #%s"
+,"chronoecho.msg.sync_restored": "已恢复到同步观影房间 #%s"
+  ,"chronoecho.msg.sync_left": "已离开同步观影房间 #%s"
+  ,"chronoecho.msg.sync_no_room": "该区域没有可用的同步观影房间"
+  ,"chronoecho.msg.sync_not_owner": "只有房主可以控制播放"
+  ,"chronoecho.msg.no_permission": "你没有权限执行此操作"
+  ,"chronoecho.msg.expander_used": "该扩展器已经使用过"
+  ,"chronoecho.msg.expander_ok": "区域已扩展到 %s"
+,"chronoecho.msg.expander_max": "区域已达到最大半径"
+,"chronoecho.msg.expander_ok_uses": "区域已扩展到 %s（已用 %s/%s 次）"
+,"chronoecho.msg.expander_used_up": "该扩展器的使用次数已用完（共 %s 次）"
+  ,"chronoecho.msg.projector_on": "区域 #%s 的投影已开启"
+,"chronoecho.msg.boundary_shown": "区域 #%s 的边界已用淡蓝色线条显示（无时间限制，点“关闭边界”隐藏）"
+  ,"chronoecho.msg.projector_off": "区域 #%s 的投影已关闭"
+  ,"chronoecho.gui.replay_reverse": "倒放"
+  ,"chronoecho.gui.replay_prev_event": "上一事件"
+  ,"chronoecho.gui.replay_next_event": "下一事件"
+  ,"chronoecho.gui.replay_state_reversing": "倒放中"
+  ,"chronoecho.gui.on": "开"
+  ,"chronoecho.gui.off": "关"
+  ,"chronoecho.gui.replay_truncated": "已截断"
+  ,"chronoecho.gui.replay_ok": "正常"
+  ,"chronoecho.gui.replay_room_owner": "房主"
+  ,"chronoecho.gui.replay_room_member": "成员"
+  ,"chronoecho.gui.replay_minus5s": "-5秒"
+  ,"chronoecho.gui.replay_minus1s": "-1秒"
+  ,"chronoecho.gui.replay_plus1s": "+1秒"
+  ,"chronoecho.gui.replay_plus5s": "+5秒"
+  ,"chronoecho.gui.replay_camera_pos": "镜头位置：%s, %s, %s  朝向：%s / %s"
+  ,"chronoecho.gui.replay_bookmarks": "书签"
+  ,"chronoecho.gui.replay_analysis": "分析"
+  ,"chronoecho.gui.bookmark_title": "时空记录 - 书签"
+  ,"chronoecho.gui.bookmark_scope": "区域 #%s · 共 %s 个书签（点击跳转）"
+  ,"chronoecho.gui.bookmark_empty": "该区域还没有书签。可用 /chronoecho bookmark add <区域> <时间> <名字> 添加"
+ ,"chronoecho.gui.bookmark_back": "返回回放"
+ ,"chronoecho.gui.bookmark_search": "书签搜索"
+ ,"chronoecho.gui.bookmark_search_hint": "搜索：书签名称或时间"
+ ,"chronoecho.gui.bookmark_name": "书签名称"
+ ,"chronoecho.gui.bookmark_name_hint": "新书签名称（添加/改名用）"
+ ,"chronoecho.gui.bookmark_add_here": "添加当前"
+ ,"chronoecho.gui.bookmark_rename": "改名"
+ ,"chronoecho.gui.bookmark_delete": "删除"
+ ,"chronoecho.gui.bookmark_rename_save": "保存改名"
+ ,"chronoecho.gui.bookmark_cancel": "取消"
+ ,"chronoecho.gui.bookmark_rename_mode": "改名中：#%s %s"
+  ,"chronoecho.gui.analysis_title": "时空记录 - 分析"
+  ,"chronoecho.gui.analysis_scope": "分析区域 #%s（当前 %s · A=%s · B=%s）"
+  ,"chronoecho.gui.analysis_diff": "对比（起点→当前）"
+  ,"chronoecho.gui.analysis_heatmap": "热力图（全窗口）"
+  ,"chronoecho.gui.analysis_category": "分类：%s"
+  ,"chronoecho.gui.analysis_cat.blocks": "方块"
+  ,"chronoecho.gui.analysis_cat.entities": "实体"
+  ,"chronoecho.gui.analysis_cat.combat": "战斗"
+  ,"chronoecho.gui.analysis_cat.explosion": "爆炸"
+  ,"chronoecho.gui.analysis_back": "返回回放"
+  ,"chronoecho.gui.analysis_hint": "点击下方按钮开始分析；结果会显示在这里"
+  ,"chronoecho.gui.analysis_set_a": "设A=当前"
+  ,"chronoecho.gui.analysis_set_b": "设B=当前"
+  ,"chronoecho.gui.analysis_clear_marks": "清除标记"
+  ,"chronoecho.gui.replay_highlight_on": "高亮：开"
+  ,"chronoecho.gui.replay_highlight_off": "高亮：关"
+  ,"chronoecho.gui.replay_alpha": "透明 %s%%"
+  ,"chronoecho.gui.replay_block_alpha": "方块=%s%%"
+  ,"chronoecho.gui.replay_entity_alpha": "实体=%s%%"
+  ,"chronoecho.gui.replay_outline_on": "轮廓 开"
+  ,"chronoecho.gui.replay_outline_off": "轮廓 关"
+  ,"chronoecho.gui.replay_outline_color": "色:%s"
+  ,"chronoecho.gui.replay_outline_intensity": "强度%s"
+  ,"chronoecho.gui.outline_color.cyan": "青蓝"
+  ,"chronoecho.gui.outline_color.blue": "蓝"
+  ,"chronoecho.gui.outline_color.purple": "紫"
+  ,"chronoecho.gui.outline_color.white": "白"
+  ,"chronoecho.gui.replay_events": "事件"
+  ,"chronoecho.gui.events_title": "时空记录 - 事件列表"
+  ,"chronoecho.gui.events_scope": "区域 #%s · 共 %s 条 · 第 %s/%s 页"
+  ,"chronoecho.gui.events_row": "#%s  时间=%s  %s  (%s)"
+  ,"chronoecho.gui.events_filter": "筛选：%s"
+  ,"chronoecho.gui.events_filter.all": "全部"
+  ,"chronoecho.gui.events_filter.blocks": "方块"
+  ,"chronoecho.gui.events_filter.entities": "实体"
+  ,"chronoecho.gui.events_filter.items": "物品"
+  ,"chronoecho.gui.events_filter.containers": "容器"
+  ,"chronoecho.gui.events_filter.environment": "环境"
+ ,"chronoecho.gui.events_filter.combat": "战斗"
+ ,"chronoecho.gui.events_filter.tracked": "追踪实体"
+ ,"chronoecho.gui.events_tracked_scope": "追踪=%s"
+ ,"chronoecho.gui.events_no_tracked": "当前没有追踪目标：回放里点“镜头（跟随）”再点“追踪”选择实体后回来查看"
+  ,"chronoecho.gui.events_prev": "上一页"
+  ,"chronoecho.gui.events_next": "下一页"
+  ,"chronoecho.gui.events_back": "返回"
+ ,"chronoecho.gui.events_empty": "当前筛选下没有事件"
+ ,"chronoecho.gui.events_search": "事件搜索"
+  ,"chronoecho.gui.events_search_hint": "搜索：类型/坐标/内容（如 zombie、diamond_sword、206）"
+  ,"chronoecho.gui.events_detail": "详情"
+  ,"chronoecho.gui.events_detail_title": "时空记录 - 事件详情"
+  ,"chronoecho.gui.events_detail_copy": "复制详情"
+  ,"chronoecho.gui.events_detail_back": "返回列表"
+  ,"chronoecho.gui.events_detail_copied": "已复制到剪贴板"
+  ,"chronoecho.gui.events_detail_payload": "payload 描述："
+  ,"chronoecho.gui.events_detail_bytes": "payload 字节：%s"
+  ,"chronoecho.gui.events_detail_more": "…（以下省略，复制会得到完整描述）"
+  ,"chronoecho.gui.replay_timeline": "时间线"
+  ,"chronoecho.gui.timeline_title": "时空记录 - 实体时间线"
+  ,"chronoecho.gui.timeline_scope": "追踪实体 %s · 事件 %s 条 · 动作 %s 个"
+  ,"chronoecho.gui.timeline_hint": "点击时间条或动作行可跳到该时间；同类型且相邻 ≤120 tick 的事件合并为一个动作区间"
+  ,"chronoecho.gui.timeline_untracked": "尚未追踪实体：先在回放界面点“追踪”选择一个实体"
+  ,"chronoecho.gui.timeline_no_events": "追踪实体在当前窗口内没有事件"
+  ,"chronoecho.gui.timeline_action": "t=%s..%s  %s ×%s"
+  ,"chronoecho.gui.timeline_more": "…（其余 %s 个动作）"
+  ,"chronoecho.gui.timeline_back_events": "返回事件列表"
+  ,"chronoecho.gui.timeline_back_replay": "返回回放"
+  ,"chronoecho.msg.rate_limited": "请求过于频繁：历史/快照请求被限流，请稍后再试"
+  ,"chronoecho.msg.sync_wrong_dim": "该区域在另一个维度：跨维度同步观影暂不支持，请到该区域所在维度再加入"
+  ,"chronoecho.gui.replay_partial_gap": "当前时间部分区块处于记录缺口：只显示已覆盖区块的历史"
+  ,"chronoecho.event_type.start": "开始记录"
+  ,"chronoecho.event_type.pause": "暂停"
+  ,"chronoecho.event_type.resume": "恢复"
+  ,"chronoecho.event_type.stop": "停止"
+  ,"chronoecho.event_type.coverage_gap": "覆盖缺口"
+  ,"chronoecho.event_type.filter_change": "过滤器变更"
+  ,"chronoecho.event_type.block_set": "方块变更"
+  ,"chronoecho.event_type.entity_sample": "实体采样"
+  ,"chronoecho.event_type.entity_spawn": "实体生成"
+  ,"chronoecho.event_type.entity_remove": "实体移除"
+  ,"chronoecho.event_type.entity_death": "实体死亡"
+  ,"chronoecho.event_type.entity_hurt": "实体受伤"
+  ,"chronoecho.event_type.entity_attack": "实体攻击"
+  ,"chronoecho.event_type.player_use_item": "玩家使用物品"
+  ,"chronoecho.event_type.player_enter_region": "进入区域"
+,"chronoecho.event_type.player_leave_region": "离开区域"
+,"chronoecho.event_type.player_equipment": "玩家装备"
+  ,"chronoecho.event_type.item_spawn": "物品生成"
+  ,"chronoecho.event_type.item_sample": "物品采样"
+  ,"chronoecho.event_type.item_count": "物品数量变化"
+  ,"chronoecho.event_type.item_pickup": "物品拾取"
+  ,"chronoecho.event_type.item_remove": "物品移除"
+  ,"chronoecho.event_type.container_slot": "容器槽位变化"
+  ,"chronoecho.event_type.container_open": "容器打开"
+  ,"chronoecho.event_type.container_close": "容器关闭"
+  ,"chronoecho.event_type.explosion": "爆炸"
+  ,"chronoecho.event_type.lightning": "闪电"
+  ,"chronoecho.event_type.entity_pose": "姿态变化"
+  ,"chronoecho.event_type.player_inventory": "背包变化"
+  ,"chronoecho.event_type.entity_extra": "实体附加状态"
+  ,"chronoecho.gui.device_title_projector": "时空记录 - 投影仪"
+  ,"chronoecho.gui.device_title_storage": "时空记录 - 时空存储器"
+  ,"chronoecho.gui.device_title_expander": "时空记录 - 区域扩展器"
+  ,"chronoecho.gui.device_pos": "设备位置：%s, %s, %s"
+  ,"chronoecho.gui.device_no_region": "附近没有可用的记录区域"
+  ,"chronoecho.gui.device_on": "开"
+  ,"chronoecho.gui.device_off": "关"
+  ,"chronoecho.gui.device_projector_on": "开启投影"
+  ,"chronoecho.gui.device_projector_off": "关闭投影"
+  ,"chronoecho.gui.device_radius_all": "半径：全区域"
+  ,"chronoecho.gui.device_radius": "半径：%s 格"
+  ,"chronoecho.gui.device_alpha": "透明度：%s%%"
+  ,"chronoecho.gui.device_persistent_off": "常驻投影：关"
+  ,"chronoecho.gui.device_persistent_on": "常驻投影：开"
+  ,"chronoecho.gui.device_projector_state": "投影状态：%s"
+,"chronoecho.gui.device_record_state": "记录状态：%s"
+  ,"chronoecho.gui.device_projector_radius_line": "显示半径：%s"
+  ,"chronoecho.gui.device_radius_all_value": "全区域（不限制）"
+  ,"chronoecho.gui.device_radius_value": "%s 格"
+  ,"chronoecho.gui.device_projector_alpha_line": "投影透明度：%s%%"
+  ,"chronoecho.gui.device_projector_persistent_line": "常驻投影：%s"
+  ,"chronoecho.gui.device_projector_hint": "投影仪：先开始记录，之后可在这里播放投影；投影显示整个区域的历史内容（含没变化的环境），从最近快照播到开启时刻，只播一轮就停止；设了投影范围（紫色框）时投影出现在该范围里，否则以投影仪为中心。"
+  ,"chronoecho.gui.device_region_bounds": "区域 #%s  范围 [%s,%s,%s]..[%s,%s,%s]"
+  ,"chronoecho.gui.device_storage_used": "占用：%s / %s MB"
+  ,"chronoecho.gui.device_storage_counters": "丢弃事件：%s  已写入：%s"
+  ,"chronoecho.gui.device_storage_cleanup": "自动清理：%s"
+  ,"chronoecho.gui.device_storage_hint": "清理/删除按钮会删最旧的历史分段或某条记录的快照，不可恢复；其余管理仍可用 /chronoecho 命令。"
+  ,"chronoecho.gui.device_refresh": "刷新"
+  ,"chronoecho.gui.device_expander_step": "每次扩展：+%s 格（受 regionRadiusMax 限制）"
+  ,"chronoecho.gui.device_expander_uses": "已使用：%s / %s 次"
+  ,"chronoecho.gui.device_expander_hint": "次数与步长可在服务端配置 [devices] 段调整（expanderUses / expanderRadiusStep）。"
+  ,"chronoecho.gui.device_expand": "扩展区域 (+%s)"
+  ,"chronoecho.gui.analysis_map": "2D 地图"
+  ,"chronoecho.gui.analysis_map_title": "时空记录 - 分析地图"
+  ,"chronoecho.gui.analysis_map_scope": "区域 #%s · %s · 高亮 %s 个"
+  ,"chronoecho.gui.analysis_map_empty": "暂无分析结果：请先在分析页运行“建筑变化对比”或“事件热力图”。"
+  ,"chronoecho.gui.analysis_map_diff": "建筑变化对比"
+  ,"chronoecho.gui.analysis_map_heat": "事件热力图"
+  ,"chronoecho.gui.analysis_map_legend_diff": "橙色/红色方块 = 建筑变化（X/Z 俯视投影）"
+  ,"chronoecho.gui.analysis_map_legend_heat": "区块颜色：黄 → 红 = 事件密度（X/Z 俯视）"
+  ,"chronoecho.gui.analysis_map_back": "返回分析"
+  ,"chronoecho.gui.analysis_snapshot": "快照内容"
+  ,"chronoecho.gui.bookmark_delete_confirm": "确认删除?"
+  ,"chronoecho.gui.bookmark_delete_hint": "再次点击“确认删除?”执行删除（3 秒内有效）"
+  ,"chronoecho.gui.bookmark_drag_hint": "拖动排序中：拖到列表上/下边缘停住可翻页"
+  ,"chronoecho.gui.snapshot_title": "时空记录 - 快照内容"
+  ,"chronoecho.gui.snapshot_scope": "区域 #%s · 回放时间 %s · 基础快照 %s"
+  ,"chronoecho.gui.snapshot_none": "当前时间之前没有快照"
+  ,"chronoecho.gui.snapshot_loading": "快照 %s 加载中……"
+  ,"chronoecho.gui.snapshot_entities": "实体 %s 个：%s"
+  ,"chronoecho.gui.snapshot_containers": "容器 %s 个："
+  ,"chronoecho.gui.snapshot_no_containers": "（快照内无容器内容）"
+  ,"chronoecho.gui.snapshot_container_line": "(%s, %s, %s)：%s"
+  ,"chronoecho.gui.snapshot_note": "说明：实体来自基础快照时刻；容器=基础快照+回放时间前的槽位变化（仅快照里已有的容器）；只记物品 id×数量。"
+  ,"chronoecho.gui.snapshot_changes": "已应用容器槽位变化 %s 条",
+  "chronoecho.gui.zone_title": "时空记录 - 选择记录范围（第一人称）",
+  "chronoecho.gui.zone_radius": "半径：%s 格",
+  "chronoecho.gui.zone_size": "范围：%s×%s×%s",
+  "chronoecho.gui.zone_center": "中心：%s, %s, %s",
+  "chronoecho.gui.zone_core": "原中心：%s, %s, %s",
+  "chronoecho.gui.zone_up": "扩大半径 +2",
+  "chronoecho.gui.zone_down": "缩小半径 -2",
+  "chronoecho.gui.zone_cancel": "取消",
+  "chronoecho.gui.zone_hint": "移动鼠标指向地面 = 移动范围（鼠标往哪移，框就往哪走）· 滚轮上滑 = 扩大 +2 格 · 下滑 = 缩小 -2 格",
+  "chronoecho.gui.zone_hint2": "左键 = 确定 · 右键 / ESC = 取消",
+  "chronoecho.gui.device_radius_up": "扩大 +2",
+  "chronoecho.gui.device_radius_down": "缩小 -2",
+  "chronoecho.gui.device_zone_select": "选择记录范围",
+  "chronoecho.gui.device_clean_one": "清理最旧 1 段",
+  "chronoecho.gui.device_clean_80": "清理到 80% 上限",
+  "chronoecho.msg.radius_changed": "区域半径已改为 %s（半径 %s 格）",
+  "chronoecho.msg.radius_limit": "已达到半径限制（最小 1 格 / 最大 regionRadiusMax 格）",
+  "chronoecho.msg.storage_cleaned": "手动清理：删除 %s 段，释放 %s MB；当前占用 %s / %s MB",
+  "chronoecho.msg.zone_set": "记录范围已设为 %s（中心 x=%s, y=%s, z=%s，半径 %s 格）",
+  "chronoecho.gui.device_open_replay": "回放终端",
+  "chronoecho.gui.storage_delete": "删除",
+  "chronoecho.gui.storage_prev": "上页",
+  "chronoecho.gui.storage_next": "下页",
+  "chronoecho.gui.storage_list_header": "记录列表（共 %s 条 · 第 %s / %s 页）",
+  "chronoecho.gui.storage_snap_bytes": "快照 %s 个 · %.2f MB",
+  "chronoecho.msg.region_deleted": "已删除区域 #%s 的记录（快照已删；共享事件日志分段仍在，可用“清理最旧”释放空间）",
+  "chronoecho.msg.region_delete_failed": "删除区域 #%s 失败",
+  "chronoecho.gui.hide_boundary": "关闭边界",
+  "chronoecho.gui.zone_confirm": "确定",
+  "chronoecho.gui.device_open_storage": "存储器",
+  "chronoecho.gui.device_select_projection": "选择播放投影",
+  "chronoecho.gui.device_region_bounds_named": "区域 #%s 名称=%s  范围 [%s,%s,%s]..[%s,%s,%s]",
+  "chronoecho.gui.region_select_title": "时空记录 - 选择要播放的投影",
+  "chronoecho.gui.region_select_header": "要播放的投影（共 %s 条 · 第 %s / %s 页）",
+  "chronoecho.gui.region_select_empty": "还没有任何记录（先在投影仪上“开始记录”，停下后就能命名并选择播放）",
+  "chronoecho.gui.region_play": "播放",
+  "chronoecho.gui.region_back": "返回",
+  "chronoecho.gui.region_unnamed": "未命名",
+  "chronoecho.gui.name_title": "时空记录 - 为这次记录的投影命名",
+  "chronoecho.gui.name_hint": "输入名称后点“确定”：停止记录并给这次投影命名；点“跳过”：只停止不命名；ESC/取消：取消。",
+  "chronoecho.gui.name_confirm": "确定",
+  "chronoecho.gui.name_skip": "跳过",
+  "chronoecho.gui.cancel": "取消",
+  "chronoecho.msg.region_named": "已为区域 #%s 的投影命名为：%s",
+  "chronoecho.msg.region_unnamed": "区域 #%s 的投影未命名（可在“选择播放投影”里按未命名显示）",
+  "chronoecho.gui.zone_mode_title": "时空记录 - 选择记录范围（走动模式）",
+  "chronoecho.gui.zone_mode_line1": "走动 / 转视角（上下左右）= 移动面前的紫色/蓝色正方体（底边在视线落点，永远在玩家前方）· 滚轮上滑 = 扩大 +2 格 · 下滑 = 缩小 -2 格",
+  "chronoecho.gui.zone_mode_line2": "回车 = 确定 · R 或打开任意界面 = 取消",
+  "chronoecho.gui.device_proj_range": "投影范围",
+  "chronoecho.gui.device_proj_range_line": "投影范围：%s",
+  "chronoecho.gui.device_proj_range_none": "未设置（全区域）",
+  "chronoecho.gui.zone_mode_title_proj": "时空记录 - 选择投影范围（走动模式·紫色框，只改投影显示范围，不改记录范围）",
+  "chronoecho.msg.proj_range_set": "投影范围已设为 %s（只影响投影显示范围）",
+  "chronoecho.gui.device_proj_dir_forward": "投影方向：正放",
+  "chronoecho.gui.device_proj_dir_reverse": "投影方向：倒放"
+}

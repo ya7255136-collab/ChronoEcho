@@ -1,0 +1,310 @@
+{
+  "itemGroup.chronoecho": "ChronoEcho",
+  "block.chronoecho.recording_core": "Recording Core",
+  "block.chronoecho.replay_terminal": "Replay Terminal",
+  "block.chronoecho.region_expander": "Region Expander",
+  "block.chronoecho.chrono_storage": "Chrono Storage",
+  "block.chronoecho.holographic_projector": "Projector",
+  "chronoecho.gui.core_title": "ChronoEcho - Recording Core",
+  "chronoecho.gui.region_id": "Region: #%s",
+  "chronoecho.gui.state": "State: %s",
+  "chronoecho.gui.core_pos": "Core: %s, %s, %s",
+  "chronoecho.gui.bounds": "Bounds: [%s, %s, %s] .. [%s, %s, %s]",
+  "chronoecho.gui.start": "Start",
+  "chronoecho.gui.pause": "Pause",
+  "chronoecho.gui.resume": "Resume",
+  "chronoecho.gui.stop": "Stop",
+  "chronoecho.gui.show_boundary": "Show Boundary",
+  "chronoecho.gui.close": "Close",
+  "chronoecho.state.not_started": "Not Started"
+,"chronoecho.state.none": "unbound",
+  "chronoecho.state.recording": "Recording",
+  "chronoecho.state.paused": "Paused",
+  "chronoecho.state.stopped": "Stopped",
+  "chronoecho.state.storage_error": "Storage Error",
+  "chronoecho.gui.replay_title": "ChronoEcho - Replay Terminal",
+  "chronoecho.gui.replay_play": "Play/Pause",
+  "chronoecho.gui.replay_speed": "Speed",
+  "chronoecho.gui.replay_close": "Exit Replay"
+,"chronoecho.gui.replay_world_hint": "Press ESC to close this screen → walk around while playback continues; right-click the replay terminal again to reopen",
+  "chronoecho.gui.replay_loading": "Loading history...",
+  "chronoecho.gui.replay_region": "Region #%s  (%s)",
+  "chronoecho.gui.replay_time": "Time %s  [%s..%s]  speed %s",
+  "chronoecho.gui.replay_stats": "events=%s snapshots=%s coverage=%s %s",
+  "chronoecho.gui.replay_play_state": "State: %s · %s"
+,"chronoecho.gui.replay_world_hint_short": "ESC closes this screen: walk around while playback continues",
+  "chronoecho.gui.replay_state_playing": "Playing",
+  "chronoecho.gui.replay_state_paused": "Paused",
+  "chronoecho.msg.no_region": "No recording region available for this terminal."
+  ,"chronoecho.gui.replay_camera": "Camera"
+  ,"chronoecho.gui.replay_track": "Track"
+  ,"chronoecho.gui.replay_blocks": "Blocks"
+  ,"chronoecho.gui.replay_entities": "Entities"
+  ,"chronoecho.gui.replay_camera_state": "Camera: %s  blocks=%s  entities=%s"
+  ,"chronoecho.gui.replay_camera_mode.free": "Free"
+  ,"chronoecho.gui.replay_camera_mode.follow": "Follow"
+  ,"chronoecho.gui.replay_camera_mode.third_person": "Third Person"
+  ,"chronoecho.gui.replay_camera_mode.first_person": "First Person"
+  ,"chronoecho.gui.replay_camera_mode.top": "Top Down"
+  ,"chronoecho.gui.replay_camera_mode.fixed": "Fixed"
+  ,"chronoecho.gui.replay_in_gap": "Current time is inside a coverage gap - replay hidden"
+  ,"chronoecho.gui.replay_room_create": "Create Room"
+  ,"chronoecho.gui.replay_room_join": "Join Room"
+  ,"chronoecho.gui.replay_room_leave": "Leave Room"
+  ,"chronoecho.gui.replay_room_state": "Sync room #%s members=%s (%s)"
+  ,"chronoecho.msg.sync_created": "Created sync room #%s"
+,"chronoecho.msg.sync_joined": "Joined sync room #%s"
+,"chronoecho.msg.sync_restored": "Restored to sync room #%s"
+  ,"chronoecho.msg.sync_left": "Left sync room #%s"
+  ,"chronoecho.msg.sync_no_room": "No sync room available for this region"
+  ,"chronoecho.msg.sync_not_owner": "Only the room owner can control playback"
+  ,"chronoecho.msg.no_permission": "You do not have permission to do that"
+  ,"chronoecho.msg.expander_used": "This expander has already been used"
+  ,"chronoecho.msg.expander_ok": "Region expanded to %s"
+,"chronoecho.msg.expander_max": "Region is already at the maximum radius"
+,"chronoecho.msg.expander_ok_uses": "Region expanded to %s (used %s/%s)"
+,"chronoecho.msg.expander_used_up": "This expander is out of uses (%s total)"
+  ,"chronoecho.msg.projector_on": "Projection on for region #%s"
+,"chronoecho.msg.boundary_shown": "Region #%s boundary shown in light blue (no time limit; press Hide boundary to hide)"
+  ,"chronoecho.msg.projector_off": "Projection off for region #%s"
+  ,"chronoecho.gui.replay_reverse": "Reverse"
+  ,"chronoecho.gui.replay_prev_event": "Prev Event"
+  ,"chronoecho.gui.replay_next_event": "Next Event"
+  ,"chronoecho.gui.replay_state_reversing": "Reverse Playing"
+  ,"chronoecho.gui.on": "ON"
+  ,"chronoecho.gui.off": "OFF"
+  ,"chronoecho.gui.replay_truncated": "TRUNCATED"
+  ,"chronoecho.gui.replay_ok": "OK"
+  ,"chronoecho.gui.replay_room_owner": "owner"
+  ,"chronoecho.gui.replay_room_member": "member"
+  ,"chronoecho.gui.replay_minus5s": "-5s"
+  ,"chronoecho.gui.replay_minus1s": "-1s"
+  ,"chronoecho.gui.replay_plus1s": "+1s"
+  ,"chronoecho.gui.replay_plus5s": "+5s"
+  ,"chronoecho.gui.replay_camera_pos": "Camera pos: %s, %s, %s  yaw/pitch: %s / %s"
+  ,"chronoecho.gui.replay_bookmarks": "Bookmarks"
+  ,"chronoecho.gui.replay_analysis": "Analysis"
+  ,"chronoecho.gui.bookmark_title": "ChronoEcho - Bookmarks"
+  ,"chronoecho.gui.bookmark_scope": "Region #%s - %s bookmarks (click to jump)"
+  ,"chronoecho.gui.bookmark_empty": "No bookmarks yet. Add with /chronoecho bookmark add <region> <time> <name>"
+ ,"chronoecho.gui.bookmark_back": "Back"
+ ,"chronoecho.gui.bookmark_search": "Bookmark search"
+ ,"chronoecho.gui.bookmark_search_hint": "Search: name or time"
+ ,"chronoecho.gui.bookmark_name": "Bookmark name"
+ ,"chronoecho.gui.bookmark_name_hint": "New bookmark name (add/rename)"
+ ,"chronoecho.gui.bookmark_add_here": "Add now"
+ ,"chronoecho.gui.bookmark_rename": "Rename"
+ ,"chronoecho.gui.bookmark_delete": "Delete"
+ ,"chronoecho.gui.bookmark_rename_save": "Save"
+ ,"chronoecho.gui.bookmark_cancel": "Cancel"
+ ,"chronoecho.gui.bookmark_rename_mode": "Renaming: #%s %s"
+  ,"chronoecho.gui.analysis_title": "ChronoEcho - Analysis"
+  ,"chronoecho.gui.analysis_scope": "Region #%s (playhead %s · A=%s · B=%s)"
+  ,"chronoecho.gui.analysis_diff": "Diff (start -> playhead)"
+  ,"chronoecho.gui.analysis_heatmap": "Heatmap (full window)"
+  ,"chronoecho.gui.analysis_category": "Category: %s"
+  ,"chronoecho.gui.analysis_cat.blocks": "blocks"
+  ,"chronoecho.gui.analysis_cat.entities": "entities"
+  ,"chronoecho.gui.analysis_cat.combat": "combat"
+  ,"chronoecho.gui.analysis_cat.explosion": "explosion"
+  ,"chronoecho.gui.analysis_back": "Back"
+  ,"chronoecho.gui.analysis_hint": "Click a button below to analyse; results appear here"
+  ,"chronoecho.gui.analysis_set_a": "Set A=now"
+  ,"chronoecho.gui.analysis_set_b": "Set B=now"
+  ,"chronoecho.gui.analysis_clear_marks": "Clear marks"
+  ,"chronoecho.gui.replay_highlight_on": "Highlight: ON"
+  ,"chronoecho.gui.replay_highlight_off": "Highlight: OFF"
+  ,"chronoecho.gui.replay_alpha": "Alpha %s%%"
+  ,"chronoecho.gui.replay_block_alpha": "Blocks=%s%%"
+  ,"chronoecho.gui.replay_entity_alpha": "Entities=%s%%"
+  ,"chronoecho.gui.replay_outline_on": "Outline ON"
+  ,"chronoecho.gui.replay_outline_off": "Outline OFF"
+  ,"chronoecho.gui.replay_outline_color": "Color:%s"
+  ,"chronoecho.gui.replay_outline_intensity": "Int:%s"
+  ,"chronoecho.gui.outline_color.cyan": "cyan"
+  ,"chronoecho.gui.outline_color.blue": "blue"
+  ,"chronoecho.gui.outline_color.purple": "purple"
+  ,"chronoecho.gui.outline_color.white": "white"
+  ,"chronoecho.gui.replay_events": "Events"
+  ,"chronoecho.gui.events_title": "ChronoEcho - Events"
+  ,"chronoecho.gui.events_scope": "Region #%s - %s events - page %s/%s"
+  ,"chronoecho.gui.events_row": "#%s  t=%s  %s  (%s)"
+  ,"chronoecho.gui.events_filter": "Filter: %s"
+  ,"chronoecho.gui.events_filter.all": "all"
+  ,"chronoecho.gui.events_filter.blocks": "blocks"
+  ,"chronoecho.gui.events_filter.entities": "entities"
+  ,"chronoecho.gui.events_filter.items": "items"
+  ,"chronoecho.gui.events_filter.containers": "containers"
+  ,"chronoecho.gui.events_filter.environment": "environment"
+ ,"chronoecho.gui.events_filter.combat": "combat"
+ ,"chronoecho.gui.events_filter.tracked": "tracked"
+ ,"chronoecho.gui.events_tracked_scope": "tracked=%s"
+ ,"chronoecho.gui.events_no_tracked": "No tracked entity: use Camera (Follow) then Track in replay, then come back"
+  ,"chronoecho.gui.events_prev": "Prev"
+  ,"chronoecho.gui.events_next": "Next"
+  ,"chronoecho.gui.events_back": "Back"
+ ,"chronoecho.gui.events_empty": "No events for this filter"
+ ,"chronoecho.gui.events_search": "Event search"
+,"chronoecho.gui.events_search_hint": "Search: type/coords/payload (e.g. zombie, diamond_sword, 206)"
+,"chronoecho.gui.events_detail": "Info"
+,"chronoecho.gui.events_detail_title": "ChronoEcho - Event detail"
+,"chronoecho.gui.events_detail_copy": "Copy detail"
+,"chronoecho.gui.events_detail_back": "Back to list"
+,"chronoecho.gui.events_detail_copied": "Copied to clipboard"
+,"chronoecho.gui.events_detail_payload": "Payload:"
+,"chronoecho.gui.events_detail_bytes": "Payload bytes: %s"
+,"chronoecho.gui.events_detail_more": "... (more; copy gets the full text)"
+,"chronoecho.gui.replay_timeline": "Timeline"
+,"chronoecho.gui.timeline_title": "ChronoEcho - Entity timeline"
+,"chronoecho.gui.timeline_scope": "Tracked %s - %s events - %s actions"
+,"chronoecho.gui.timeline_hint": "Click the bar or an action row to seek; same-type events within 120 ticks merge into one action"
+,"chronoecho.gui.timeline_untracked": "No tracked entity: use Track in the replay screen first"
+,"chronoecho.gui.timeline_no_events": "The tracked entity has no events in this window"
+,"chronoecho.gui.timeline_action": "t=%s..%s  %s x%s"
+,"chronoecho.gui.timeline_more": "... (%s more actions)"
+,"chronoecho.gui.timeline_back_events": "Back to events"
+,"chronoecho.gui.timeline_back_replay": "Back to replay"
+,"chronoecho.msg.rate_limited": "Too many requests: history/snapshot requests are rate-limited, try again later"
+,"chronoecho.msg.sync_wrong_dim": "That region is in another dimension: cross-dimension sync viewing is not supported; join from the region's dimension"
+,"chronoecho.gui.replay_partial_gap": "Some chunks are in a recording gap here: only covered chunks are shown"
+  ,"chronoecho.event_type.start": "START"
+  ,"chronoecho.event_type.pause": "PAUSE"
+  ,"chronoecho.event_type.resume": "RESUME"
+  ,"chronoecho.event_type.stop": "STOP"
+  ,"chronoecho.event_type.coverage_gap": "COVERAGE_GAP"
+  ,"chronoecho.event_type.filter_change": "FILTER_CHANGE"
+  ,"chronoecho.event_type.block_set": "BLOCK_SET"
+  ,"chronoecho.event_type.entity_sample": "ENTITY_SAMPLE"
+  ,"chronoecho.event_type.entity_spawn": "ENTITY_SPAWN"
+  ,"chronoecho.event_type.entity_remove": "ENTITY_REMOVE"
+  ,"chronoecho.event_type.entity_death": "ENTITY_DEATH"
+  ,"chronoecho.event_type.entity_hurt": "ENTITY_HURT"
+  ,"chronoecho.event_type.entity_attack": "ENTITY_ATTACK"
+  ,"chronoecho.event_type.player_use_item": "PLAYER_USE_ITEM"
+  ,"chronoecho.event_type.player_enter_region": "PLAYER_ENTER_REGION"
+,"chronoecho.event_type.player_leave_region": "PLAYER_LEAVE_REGION"
+,"chronoecho.event_type.player_equipment": "PLAYER_EQUIPMENT"
+  ,"chronoecho.event_type.item_spawn": "ITEM_SPAWN"
+  ,"chronoecho.event_type.item_sample": "ITEM_SAMPLE"
+  ,"chronoecho.event_type.item_count": "ITEM_COUNT"
+  ,"chronoecho.event_type.item_pickup": "ITEM_PICKUP"
+  ,"chronoecho.event_type.item_remove": "ITEM_REMOVE"
+  ,"chronoecho.event_type.container_slot": "CONTAINER_SLOT"
+  ,"chronoecho.event_type.container_open": "CONTAINER_OPEN"
+  ,"chronoecho.event_type.container_close": "CONTAINER_CLOSE"
+  ,"chronoecho.event_type.explosion": "EXPLOSION"
+  ,"chronoecho.event_type.lightning": "LIGHTNING"
+  ,"chronoecho.event_type.entity_pose": "ENTITY_POSE"
+  ,"chronoecho.event_type.player_inventory": "PLAYER_INVENTORY"
+  ,"chronoecho.event_type.entity_extra": "ENTITY_EXTRA"
+  ,"chronoecho.gui.device_title_projector": "ChronoEcho - Projector"
+  ,"chronoecho.gui.device_title_storage": "ChronoEcho - Chrono Storage"
+  ,"chronoecho.gui.device_title_expander": "ChronoEcho - Region Expander"
+  ,"chronoecho.gui.device_pos": "Device position: %s, %s, %s"
+  ,"chronoecho.gui.device_no_region": "No recording region available nearby"
+  ,"chronoecho.gui.device_on": "On"
+  ,"chronoecho.gui.device_off": "Off"
+  ,"chronoecho.gui.device_projector_on": "Enable projection"
+  ,"chronoecho.gui.device_projector_off": "Disable projection"
+  ,"chronoecho.gui.device_radius_all": "Radius: whole region"
+  ,"chronoecho.gui.device_radius": "Radius: %s blocks"
+  ,"chronoecho.gui.device_alpha": "Opacity: %s%%"
+  ,"chronoecho.gui.device_persistent_off": "Persistent: off"
+  ,"chronoecho.gui.device_persistent_on": "Persistent: on"
+  ,"chronoecho.gui.device_projector_state": "Projection: %s"
+,"chronoecho.gui.device_record_state": "Recording state: %s"
+  ,"chronoecho.gui.device_projector_radius_line": "Display radius: %s"
+  ,"chronoecho.gui.device_radius_all_value": "Whole region (no limit)"
+  ,"chronoecho.gui.device_radius_value": "%s blocks"
+  ,"chronoecho.gui.device_projector_alpha_line": "Projection opacity: %s%%"
+  ,"chronoecho.gui.device_projector_persistent_line": "Persistent projection: %s"
+  ,"chronoecho.gui.device_projector_hint": "Projector: start recording first, then play the projection here; it shows the whole region's history (incl. unchanged environment) from the latest snapshot to the moment it was enabled, once, then stops; with a projection range (purple box) the projection appears inside that range, otherwise it is centred on the projector."
+  ,"chronoecho.gui.device_region_bounds": "Region #%s  bounds [%s,%s,%s]..[%s,%s,%s]"
+  ,"chronoecho.gui.device_storage_used": "Used: %s / %s MB"
+  ,"chronoecho.gui.device_storage_counters": "Dropped: %s  Written: %s"
+  ,"chronoecho.gui.device_storage_cleanup": "Auto cleanup: %s"
+  ,"chronoecho.gui.device_storage_hint": "Clean/Delete buttons remove oldest log segments or a record's snapshots (irreversible); other management still uses /chronoecho commands."
+  ,"chronoecho.gui.device_refresh": "Refresh"
+  ,"chronoecho.gui.device_expander_step": "Each expansion: +%s blocks (limited by regionRadiusMax)"
+  ,"chronoecho.gui.device_expander_uses": "Expansions used: %s / %s"
+  ,"chronoecho.gui.device_expander_hint": "Uses and step are configurable in the server [devices] section (expanderUses / expanderRadiusStep)."
+  ,"chronoecho.gui.device_expand": "Expand region (+%s)"
+  ,"chronoecho.gui.analysis_map": "2D map"
+  ,"chronoecho.gui.analysis_map_title": "ChronoEcho - Analysis map"
+  ,"chronoecho.gui.analysis_map_scope": "Region #%s · %s · %s highlights"
+  ,"chronoecho.gui.analysis_map_empty": "No analysis yet: run building diff or event heatmap on the analysis page first."
+  ,"chronoecho.gui.analysis_map_diff": "Building diff"
+  ,"chronoecho.gui.analysis_map_heat": "Event heatmap"
+  ,"chronoecho.gui.analysis_map_legend_diff": "Orange/red cells = changed blocks (X/Z top-down)"
+  ,"chronoecho.gui.analysis_map_legend_heat": "Chunk colour: yellow → red = event density (X/Z top-down)"
+  ,"chronoecho.gui.analysis_map_back": "Back to analysis"
+  ,"chronoecho.gui.analysis_snapshot": "Snapshot contents"
+  ,"chronoecho.gui.bookmark_delete_confirm": "Confirm?"
+  ,"chronoecho.gui.bookmark_delete_hint": "Click \"Confirm?\" again within 3s to delete"
+  ,"chronoecho.gui.bookmark_drag_hint": "Dragging: hold at the top/bottom edge to flip pages"
+  ,"chronoecho.gui.snapshot_title": "ChronoEcho - Snapshot contents"
+  ,"chronoecho.gui.snapshot_scope": "Region #%s · playhead %s · base snapshot %s"
+  ,"chronoecho.gui.snapshot_none": "No snapshot before this time"
+  ,"chronoecho.gui.snapshot_loading": "Loading snapshot %s..."
+  ,"chronoecho.gui.snapshot_entities": "Entities %s: %s"
+  ,"chronoecho.gui.snapshot_containers": "Containers %s:"
+  ,"chronoecho.gui.snapshot_no_containers": "(no container contents in snapshot)"
+  ,"chronoecho.gui.snapshot_container_line": "(%s, %s, %s): %s"
+  ,"chronoecho.gui.snapshot_note": "Note: entities are from the base snapshot; containers = base snapshot + slot changes before the playhead (snapshot containers only); item ids x counts only."
+  ,"chronoecho.gui.snapshot_changes": "Container slot changes applied: %s",
+  "chronoecho.gui.zone_title": "ChronoEcho - Select Recording Range (First Person)",
+  "chronoecho.gui.zone_radius": "Radius: %s blocks",
+  "chronoecho.gui.zone_size": "Size: %s×%s×%s",
+  "chronoecho.gui.zone_center": "Center: %s, %s, %s",
+  "chronoecho.gui.zone_core": "Old center: %s, %s, %s",
+  "chronoecho.gui.zone_up": "Radius +2",
+  "chronoecho.gui.zone_down": "Radius -2",
+  "chronoecho.gui.zone_cancel": "Cancel",
+  "chronoecho.gui.zone_hint": "Move mouse over the ground = move range (the box follows the cursor) · Scroll up = grow +2 · Scroll down = shrink -2",
+  "chronoecho.gui.zone_hint2": "Left click = confirm · Right click / ESC = cancel",
+  "chronoecho.gui.device_radius_up": "Grow +2",
+  "chronoecho.gui.device_radius_down": "Shrink -2",
+  "chronoecho.gui.device_zone_select": "Select range",
+  "chronoecho.gui.device_clean_one": "Clean oldest 1",
+  "chronoecho.gui.device_clean_80": "Clean to 80%",
+  "chronoecho.msg.radius_changed": "Region radius changed: %s (radius %s)",
+  "chronoecho.msg.radius_limit": "Radius limit reached (min 1 / max regionRadiusMax)",
+  "chronoecho.msg.storage_cleaned": "Manual cleanup: deleted %s segment(s), freed %s MB; used %s / %s MB",
+  "chronoecho.msg.zone_set": "Recording range set to %s (center x=%s, y=%s, z=%s, radius %s)",
+  "chronoecho.gui.device_open_replay": "Replay terminal",
+  "chronoecho.gui.storage_delete": "Delete",
+  "chronoecho.gui.storage_prev": "Prev",
+  "chronoecho.gui.storage_next": "Next",
+  "chronoecho.gui.storage_list_header": "Records (%s total · page %s/%s)",
+  "chronoecho.gui.storage_snap_bytes": "%s snapshots · %.2f MB",
+  "chronoecho.msg.region_deleted": "Region #%s record deleted (snapshots removed; shared event log segments remain — use Clean oldest to free space)",
+  "chronoecho.msg.region_delete_failed": "Failed to delete region #%s",
+  "chronoecho.gui.hide_boundary": "Hide boundary",
+  "chronoecho.gui.zone_confirm": "Confirm",
+  "chronoecho.gui.device_open_storage": "Storage",
+  "chronoecho.gui.device_select_projection": "Choose projection",
+  "chronoecho.gui.device_region_bounds_named": "Region #%s name=%s  bounds [%s,%s,%s]..[%s,%s,%s]",
+  "chronoecho.gui.region_select_title": "ChronoEcho - Choose Projection to Play",
+  "chronoecho.gui.region_select_header": "Projections (%s total · page %s/%s)",
+  "chronoecho.gui.region_select_empty": "No recordings yet (start recording on the projector, stop, then name it and pick it here)",
+  "chronoecho.gui.region_play": "Play",
+  "chronoecho.gui.region_back": "Back",
+  "chronoecho.gui.region_unnamed": "Unnamed",
+  "chronoecho.gui.name_title": "ChronoEcho - Name This Projection",
+  "chronoecho.gui.name_hint": "Enter a name and click Confirm: stop recording and name this projection; Skip: stop without naming; ESC/Cancel: cancel.",
+  "chronoecho.gui.name_confirm": "Confirm",
+  "chronoecho.gui.name_skip": "Skip",
+  "chronoecho.gui.cancel": "Cancel",
+  "chronoecho.msg.region_named": "Projection of region #%s named: %s",
+  "chronoecho.msg.region_unnamed": "Projection of region #%s left unnamed",
+  "chronoecho.gui.zone_mode_title": "ChronoEcho - Select Recording Range (Walk Mode)",
+  "chronoecho.gui.zone_mode_line1": "Walk / look around = move the cube in front of you (bottom at your look point) · Scroll up = grow +2 · Scroll down = shrink -2",
+  "chronoecho.gui.zone_mode_line2": "Enter = confirm · R or opening any screen = cancel",
+  "chronoecho.gui.device_proj_range": "Projection range",
+  "chronoecho.gui.device_proj_range_line": "Projection range: %s",
+  "chronoecho.gui.device_proj_range_none": "unset (whole region)",
+  "chronoecho.gui.zone_mode_title_proj": "ChronoEcho - Select Projection Range (walk mode, purple box; display range only)",
+  "chronoecho.msg.proj_range_set": "Projection range set to %s (affects display range only)",
+  "chronoecho.gui.device_proj_dir_forward": "Direction: forward",
+  "chronoecho.gui.device_proj_dir_reverse": "Direction: reverse"
+}

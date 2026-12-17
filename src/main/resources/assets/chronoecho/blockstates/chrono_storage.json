@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chronoecho:block/chrono_storage"
+    }
+  }
+}

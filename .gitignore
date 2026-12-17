@@ -1,0 +1,30 @@
+# Gradle / 构建产物
+build/
+.gradle/
+.idea/
+*.iml
+*.class
+
+# 运行目录与本地测试数据（含世界存档、RCON 密码、日志）
+run/
+logs/
+*.log
+*.bak
+
+# 开发期资料（大量截图/日志/内部记录，不随仓库发布）
+docs/*.log
+docs/*.png
+docs/*.mp4
+docs/TESTING.md
+docs/KNOWN_ISSUES.md
+docs/FINAL_REPORT.md
+docs/DESIGN.md
+docs/*.txt
+tools/
+
+# 交付副本（jar 走 Releases）
+dist/
+
+# OS
+.DS_Store
+Thumbs.db

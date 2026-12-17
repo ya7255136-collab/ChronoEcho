@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chronoecho:block/replay_terminal"
+    }
+  }
+}

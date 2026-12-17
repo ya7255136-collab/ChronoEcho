@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chronoecho:block/recording_core"
+    }
+  }
+}
