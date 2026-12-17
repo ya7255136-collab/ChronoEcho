@@ -52,7 +52,8 @@ configurations {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
     // 阶段 95：JavaCV / JavaCPP / FFmpeg（Windows x64 原生库）；打包进模组 jar（见 jar 任务）。
-    implementation('org.bytedeco:javacv:1.5.10') { transitive = false }
+    // javacv 需要它的传递依赖（opencv 等 Java 类）才能被加载；原生库只打包 ffmpeg/javacpp 的 windows-x86_64。
+    implementation 'org.bytedeco:javacv:1.5.10'
     implementation('org.bytedeco:javacpp:1.5.10') { transitive = false }
     implementation('org.bytedeco:javacpp:1.5.10:windows-x86_64') { transitive = false }
     implementation('org.bytedeco:ffmpeg:6.1.1-1.5.10') { transitive = false }

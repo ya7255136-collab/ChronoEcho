@@ -70,6 +70,7 @@ public final class VideoClientManager {
     }
 
     private static final Map<Long, State> STATES = new HashMap<>();
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     private VideoClientManager() {
     }
@@ -124,6 +125,8 @@ public final class VideoClientManager {
         long now = System.currentTimeMillis();
         s.baseClockMs = now;
         s.basePlayheadMs = Math.max(0, p.playheadMs);
+        LOGGER.info("video settings: pos={} name={} playing={} wall={}x{} facing={} center={},{},{}",
+                p.pos, p.name, p.playing, p.wallW, p.wallH, p.wallFacing, p.wallCx, p.wallCy, p.wallCz);
         if (p.name.isEmpty()) {
             stopPlayer(s);
             return;
@@ -132,6 +135,7 @@ public final class VideoClientManager {
             if (changedFile || s.player == null) {
                 stopPlayer(s);
                 File file = resolve(p.name);
+                LOGGER.info("video start: file={} exists={} at={}ms", file, file != null && file.isFile(), s.basePlayheadMs);
                 if (file != null && file.isFile()) {
                     s.player = new VideoPlayer(file, s.basePlayheadMs, p.volume, p.loop).start();
                 }
@@ -245,6 +249,9 @@ public final class VideoClientManager {
                         s.uploadedSeq = seq;
                         s.texW = w;
                         s.texH = h;
+                        if (seq <= 2 || seq % 120 == 0) {
+                            LOGGER.info("video frame uploaded: {}x{} seq={} tex={}", w, h, seq, s.texId);
+                        }
                     }
                 }
             }

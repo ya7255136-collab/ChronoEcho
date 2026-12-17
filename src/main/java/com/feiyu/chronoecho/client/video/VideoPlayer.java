@@ -134,6 +134,7 @@ public final class VideoPlayer {
             g.start();
             long startUs = startMs * 1000L;
             g.setTimestamp(startUs);
+            System.out.println("[ChronoEcho video] decode start: " + file.getName() + " " + ow + "x" + oh + " -> " + tw + "x" + th + " fps=" + fps + " at=" + startMs + "ms");
             long startNanos = System.nanoTime();
             long frameNs = (long) (1_000_000_000L / fps);
             long nextDue = startNanos;
@@ -185,7 +186,9 @@ public final class VideoPlayer {
                     nextDue = System.nanoTime();
                 }
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            System.out.println("[ChronoEcho video] decode error: " + t);
+            t.printStackTrace();
         } finally {
             if (g != null) {
                 try {
