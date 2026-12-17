@@ -41,6 +41,10 @@ public final class ChronoForgeEvents {
 
     @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
+        ServerState st = ServerState.getIfPresent(event.getServer());
+        if (st != null) {
+            com.feiyu.chronoecho.server.VideoActions.pauseAll(st);
+        }
         ServerState.shutdown(event.getServer());
     }
 
@@ -218,6 +222,7 @@ public final class ChronoForgeEvents {
             if (state != null) {
                 state.projections().onPlayerLoggedOut(serverPlayer);
                 state.entitySampler().onPlayerLoggedOut(serverPlayer);
+                com.feiyu.chronoecho.server.VideoActions.onPlayerLoggedOut(serverPlayer, state);
             }
         }
     }

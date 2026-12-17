@@ -339,5 +339,14 @@
   "chronoecho.gui.zone_wall_facing": "Facing: %s",
   "chronoecho.gui.zone_wall_hint1": "Scroll = width +-2   Shift + Scroll = height +-2",
   "chronoecho.gui.zone_wall_hint2": "Enter = confirm   R / open any screen = cancel",
-  "chronoecho.msg.video_wall_set": "Video wall set: %s x %s (facing %s)"
+  "chronoecho.msg.video_wall_set": "Video wall set: %s x %s (facing %s)",
+  "chronoecho.gui.video_pause_folder": "Video Folder",
+  "chronoecho.gui.video_pause_library": "Video Manager",
+  "chronoecho.gui.video_library_title": "Video Manager — chronoecho/videos",
+  "chronoecho.gui.video_library_path": "Folder: %s",
+  "chronoecho.gui.video_library_hint": "Drag video files (MP4/MKV/WebM...) into this folder, then press Refresh; files persist after quitting.",
+  "chronoecho.gui.video_open_folder": "Open Folder",
+  "chronoecho.gui.video_delete": "Delete",
+  "chronoecho.gui.video_deleted": "Deleted: %s",
+  "chronoecho.gui.video_delete_failed": "Delete failed (may be playing): %s"
 }

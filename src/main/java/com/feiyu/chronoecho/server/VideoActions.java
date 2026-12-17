@@ -139,6 +139,59 @@ public final class VideoActions {
         }
     }
 
+    /** 阶段 96：该维度最后一个玩家退出时暂停视频（把播放位置存进方块实体，等有人回来再继续/保持画面）。 */
+    public static void onPlayerLoggedOut(ServerPlayer player, ServerState state) {
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
+            if (p != player && p.level() == level) {
+                return;
+            }
+        }
+        pauseActiveIn(level);
+    }
+
+    /** 阶段 96：服务器停止前暂停所有正在播放的视频，让存档记住播放位置（下次进来不会跳播）。 */
+    public static void pauseAll(ServerState state) {
+        for (Map.Entry<String, BlockPos> entry : new ArrayList<>(ACTIVE.entrySet())) {
+            String key = entry.getKey();
+            int at = key.lastIndexOf('@');
+            if (at <= 0) {
+                continue;
+            }
+            String dimKey = key.substring(0, at);
+            try {
+                ServerLevel level = state.server().getLevel(net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.core.registries.Registries.DIMENSION,
+                        new net.minecraft.resources.ResourceLocation(dimKey)));
+                if (level == null) {
+                    continue;
+                }
+                if (level.getBlockEntity(entry.getValue()) instanceof ChronoDeviceBlockEntity be
+                        && be.isVideoPlaying()) {
+                    be.setVideoPlayheadMs(currentPlayheadMs(be));
+                    be.setVideoPlaying(false);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static void pauseActiveIn(ServerLevel level) {
+        String prefix = level.dimension().location() + "@";
+        for (Map.Entry<String, BlockPos> entry : new ArrayList<>(ACTIVE.entrySet())) {
+            if (!entry.getKey().startsWith(prefix)) {
+                continue;
+            }
+            if (level.getBlockEntity(entry.getValue()) instanceof ChronoDeviceBlockEntity be
+                    && be.isVideoPlaying()) {
+                be.setVideoPlayheadMs(currentPlayheadMs(be));
+                be.setVideoPlaying(false);
+            }
+        }
+    }
+
     /** 服务器停止时清空（录音/播放状态都在方块实体里，由世界存档保存）。 */
     public static void clear() {
         ACTIVE.clear();

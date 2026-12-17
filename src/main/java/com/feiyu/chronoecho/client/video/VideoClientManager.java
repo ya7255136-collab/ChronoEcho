@@ -52,6 +52,21 @@ public final class VideoClientManager {
         int texW;
         int texH;
         long uploadedSeq = -1;
+        /** 暂停状态下先解一帧当封面（只解一帧就停）。 */
+        boolean preview;
+        long previewStartMs;
+    }
+
+    /** 阶段 96：删文件前先停掉正在解码这个文件的播放器，释放文件句柄。 */
+    public static void stopForFile(String name) {
+        if (name == null) {
+            return;
+        }
+        for (State s : STATES.values()) {
+            if (name.equals(s.name)) {
+                stopPlayer(s);
+            }
+        }
     }
 
     private static final Map<Long, State> STATES = new HashMap<>();
@@ -127,8 +142,17 @@ public final class VideoClientManager {
                 }
             }
         } else {
-            // 暂停/只改了范围：停掉解码线程，保留最后一帧画面。
+            // 暂停/只改了范围：停掉解码线程，保留最后一帧画面；若还没有画面（比如刚进游戏/重连），先解一帧当封面。
+            boolean hadFrame = s.texId >= 0 && s.uploadedSeq >= 0;
             stopPlayer(s);
+            if (!hadFrame && !s.name.isEmpty()) {
+                File file = resolve(s.name);
+                if (file != null && file.isFile()) {
+                    s.preview = true;
+                    s.previewStartMs = System.currentTimeMillis();
+                    s.player = new VideoPlayer(file, s.basePlayheadMs, 0, false).start();
+                }
+            }
         }
     }
 
@@ -149,6 +173,14 @@ public final class VideoClientManager {
             return;
         }
         for (State s : STATES.values()) {
+            if (s.preview && s.player != null) {
+                if (s.player.seq() > 0 && System.currentTimeMillis() - s.previewStartMs > 350) {
+                    s.player.stop();
+                    s.player = null;
+                    s.preview = false;
+                }
+                continue;
+            }
             if (!s.playing || s.player == null) {
                 continue;
             }
@@ -164,6 +196,7 @@ public final class VideoClientManager {
     public static void clearAll() {
         for (State s : STATES.values()) {
             stopPlayer(s);
+            s.preview = false;
             if (s.texId >= 0) {
                 try {
                     GlStateManager._deleteTexture(s.texId);

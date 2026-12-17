@@ -25,6 +25,7 @@ public final class VideoScreen extends Screen {
     private static final int ROWS = 6;
     private final DeviceScreenDataPacket data;
     private final List<String> files = new ArrayList<>();
+    private String notice = "";
     private int page;
 
     public VideoScreen(DeviceScreenDataPacket data) {
@@ -71,7 +72,11 @@ public final class VideoScreen extends Screen {
             String name = files.get(this.page * ROWS + i);
             addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_play"),
                             b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.PLAY, name)))
-                    .bounds(left + 268, top + 66 + i * 16, 44, 14).build());
+                    .bounds(left + 246, top + 66 + i * 16, 40, 14).build());
+            // 阶段 96：从视频列表里删除（本地文件）。
+            addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_delete"),
+                            b -> deleteVideo(name))
+                    .bounds(left + 288, top + 66 + i * 16, 40, 14).build());
         }
         int yb = top + 190;
         addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_pause"),
@@ -158,6 +163,9 @@ public final class VideoScreen extends Screen {
             }
         }
         graphics.drawString(this.font, Component.translatable("chronoecho.gui.video_unsupported_hint"), left + 2, top + 208, 0x8090A0);
+        if (!notice.isEmpty()) {
+            graphics.drawString(this.font, notice, left + 2, top + 220, 0xFFD080);
+        }
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
@@ -168,6 +176,32 @@ public final class VideoScreen extends Screen {
             case 2 -> "east";
             default -> "west";
         };
+    }
+
+    private void deleteVideo(String name) {
+        VideoClientManager.stopForFile(name);
+        File file = new File(VideoClientManager.videosDir(), name);
+        Thread thread = new Thread(() -> {
+            boolean ok = false;
+            for (int i = 0; i < 8 && !ok; i++) {
+                ok = file.delete();
+                if (!ok) {
+                    try {
+                        Thread.sleep(250);
+                    } catch (InterruptedException ignored) {
+                        break;
+                    }
+                }
+            }
+            final boolean done = ok;
+            net.minecraft.client.Minecraft.getInstance().execute(() -> {
+                this.notice = Component.translatable(done ? "chronoecho.gui.video_deleted"
+                        : "chronoecho.gui.video_delete_failed", name).getString();
+                this.rebuildWidgets();
+            });
+        }, "chronoecho-video-delete");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     @Override

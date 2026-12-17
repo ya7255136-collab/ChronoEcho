@@ -339,5 +339,14 @@
   "chronoecho.gui.zone_wall_facing": "朝向：%s",
   "chronoecho.gui.zone_wall_hint1": "滚轮 = 宽 ±2　Shift + 滚轮 = 高 ±2",
   "chronoecho.gui.zone_wall_hint2": "回车 = 确定　R / 打开任意界面 = 取消",
-  "chronoecho.msg.video_wall_set": "视频播放范围已设置：%s × %s 格（朝向 %s）"
+  "chronoecho.msg.video_wall_set": "视频播放范围已设置：%s × %s 格（朝向 %s）",
+  "chronoecho.gui.video_pause_folder": "视频文件夹",
+  "chronoecho.gui.video_pause_library": "视频管理",
+  "chronoecho.gui.video_library_title": "视频管理 — chronoecho/videos",
+  "chronoecho.gui.video_library_path": "文件夹：%s",
+  "chronoecho.gui.video_library_hint": "把视频文件（MP4/MKV/WebM…）直接拖进这个文件夹，点“刷新”；退出游戏后文件仍然保留。",
+  "chronoecho.gui.video_open_folder": "打开文件夹",
+  "chronoecho.gui.video_delete": "删除",
+  "chronoecho.gui.video_deleted": "已删除：%s",
+  "chronoecho.gui.video_delete_failed": "删除失败（可能正在播放）：%s"
 }
