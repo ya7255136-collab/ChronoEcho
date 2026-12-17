@@ -21,6 +21,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class ZoneSelectionRenderer {
     private static boolean shown;
     private static boolean purple;
+    private static boolean wall;
     private static double selMinX;
     private static double selMinY;
     private static double selMinZ;
@@ -40,11 +41,39 @@ public final class ZoneSelectionRenderer {
         selMaxY = centerY + radius + 1;
         selMaxZ = centerZ + radius + 1;
         ZoneSelectionRenderer.purple = purple;
+        ZoneSelectionRenderer.wall = false;
+        shown = true;
+    }
+
+    /** 阶段 95：视频播放范围（一面墙）——按中心/宽高/面向算出一个很薄的方框。 */
+    public static void setWall(int cx, int cy, int cz, int w, int h, int facing) {
+        double c = 0.5;
+        double x = cx + 0.5;
+        double y = cy + 0.5;
+        double z = cz + 0.5;
+        double halfW = w / 2.0;
+        double halfH = h / 2.0;
+        if ((facing & 3) == 0 || (facing & 3) == 1) {
+            selMinX = x - halfW;
+            selMaxX = x + halfW;
+            selMinZ = z - 0.03;
+            selMaxZ = z + 0.03;
+        } else {
+            selMinZ = z - halfW;
+            selMaxZ = z + halfW;
+            selMinX = x - 0.03;
+            selMaxX = x + 0.03;
+        }
+        selMinY = y - halfH;
+        selMaxY = y + halfH;
+        ZoneSelectionRenderer.purple = false;
+        ZoneSelectionRenderer.wall = true;
         shown = true;
     }
 
     public static void clear() {
         shown = false;
+        wall = false;
     }
 
     @SubscribeEvent
@@ -59,7 +88,12 @@ public final class ZoneSelectionRenderer {
         Vec3 camera = event.getCamera().getPosition();
         VertexConsumer lines = mc.renderBuffers().bufferSource().getBuffer(RenderType.lines());
         RenderSystem.lineWidth(2.0F);
-        if (purple) {
+        if (wall) {
+            LevelRenderer.renderLineBox(event.getPoseStack(), lines,
+                    selMinX - camera.x, selMinY - camera.y, selMinZ - camera.z,
+                    selMaxX - camera.x, selMaxY - camera.y, selMaxZ - camera.z,
+                    0.35F, 0.95F, 1.0F, 1.0F);
+        } else if (purple) {
             LevelRenderer.renderLineBox(event.getPoseStack(), lines,
                     selMinX - camera.x, selMinY - camera.y, selMinZ - camera.z,
                     selMaxX - camera.x, selMaxY - camera.y, selMaxZ - camera.z,

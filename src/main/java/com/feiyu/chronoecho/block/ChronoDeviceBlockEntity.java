@@ -23,6 +23,20 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
     private int projRangeMaxZ;
     /** 阶段 92：投影倒放（从最后录到的时刻往回播到最新快照）。 */
     private boolean projectionReverse;
+    /** 阶段 95：视频播放（文件在客户端 .minecraft/chronoecho/videos/）。 */
+    private String videoName = "";
+    private boolean videoPlaying;
+    private long videoPlayheadMs;
+    private long videoStartEpochMs;
+    private int videoVolume = 80;
+    private boolean videoLoop;
+    /** 阶段 95：视频播放范围（一面竖直的墙）：中心方块坐标、宽高（格）、面向 0=南(+Z) 1=北(-Z) 2=东(+X) 3=西(-X)。 */
+    private int wallCx;
+    private int wallCy;
+    private int wallCz;
+    private int wallW;
+    private int wallH;
+    private int wallFacing = 1;
 
     public ChronoDeviceBlockEntity(BlockPos pos, BlockState state) {
         super(ChronoBlockEntities.CHRONO_DEVICE.get(), pos, state);
@@ -66,6 +80,34 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
     public int getProjRangeMaxZ() { return projRangeMaxZ; }
     public boolean isProjectionReverse() { return projectionReverse; }
     public void setProjectionReverse(boolean reverse) { this.projectionReverse = reverse; setChanged(); }
+    public String getVideoName() { return videoName == null ? "" : videoName; }
+    public void setVideoName(String name) { this.videoName = name == null ? "" : name; setChanged(); }
+    public boolean isVideoPlaying() { return videoPlaying; }
+    public void setVideoPlaying(boolean playing) { this.videoPlaying = playing; setChanged(); }
+    public long getVideoPlayheadMs() { return videoPlayheadMs; }
+    public void setVideoPlayheadMs(long ms) { this.videoPlayheadMs = Math.max(0, ms); setChanged(); }
+    public long getVideoStartEpochMs() { return videoStartEpochMs; }
+    public void setVideoStartEpochMs(long ms) { this.videoStartEpochMs = ms; setChanged(); }
+    public int getVideoVolume() { return videoVolume; }
+    public void setVideoVolume(int volume) { this.videoVolume = Math.max(0, Math.min(100, volume)); setChanged(); }
+    public boolean isVideoLoop() { return videoLoop; }
+    public void setVideoLoop(boolean loop) { this.videoLoop = loop; setChanged(); }
+    public int getWallCx() { return wallCx; }
+    public int getWallCy() { return wallCy; }
+    public int getWallCz() { return wallCz; }
+    public int getWallW() { return wallW; }
+    public int getWallH() { return wallH; }
+    public int getWallFacing() { return wallFacing; }
+    public boolean hasVideoWall() { return wallW > 0 && wallH > 0; }
+    public void setVideoWall(int cx, int cy, int cz, int w, int h, int facing) {
+        this.wallCx = cx;
+        this.wallCy = cy;
+        this.wallCz = cz;
+        this.wallW = Math.max(0, Math.min(32, w));
+        this.wallH = Math.max(0, Math.min(24, h));
+        this.wallFacing = facing & 3;
+        setChanged();
+    }
 
     @Override
     public void load(CompoundTag tag) {
@@ -83,6 +125,18 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
         this.projRangeMaxY = tag.getInt("ProjRangeMaxY");
         this.projRangeMaxZ = tag.getInt("ProjRangeMaxZ");
         this.projectionReverse = tag.getBoolean("ProjReverse");
+        this.videoName = tag.getString("VideoName");
+        this.videoPlaying = tag.getBoolean("VideoPlaying");
+        this.videoPlayheadMs = tag.getLong("VideoPlayheadMs");
+        this.videoStartEpochMs = tag.getLong("VideoStartMs");
+        this.videoVolume = tag.contains("VideoVolume") ? tag.getInt("VideoVolume") : 80;
+        this.videoLoop = tag.getBoolean("VideoLoop");
+        this.wallCx = tag.getInt("WallCx");
+        this.wallCy = tag.getInt("WallCy");
+        this.wallCz = tag.getInt("WallCz");
+        this.wallW = tag.getInt("WallW");
+        this.wallH = tag.getInt("WallH");
+        this.wallFacing = tag.getInt("WallFacing");
     }
 
     @Override
@@ -101,5 +155,17 @@ public class ChronoDeviceBlockEntity extends BlockEntity {
         tag.putInt("ProjRangeMaxY", projRangeMaxY);
         tag.putInt("ProjRangeMaxZ", projRangeMaxZ);
         tag.putBoolean("ProjReverse", projectionReverse);
+        tag.putString("VideoName", videoName == null ? "" : videoName);
+        tag.putBoolean("VideoPlaying", videoPlaying);
+        tag.putLong("VideoPlayheadMs", videoPlayheadMs);
+        tag.putLong("VideoStartMs", videoStartEpochMs);
+        tag.putInt("VideoVolume", videoVolume);
+        tag.putBoolean("VideoLoop", videoLoop);
+        tag.putInt("WallCx", wallCx);
+        tag.putInt("WallCy", wallCy);
+        tag.putInt("WallCz", wallCz);
+        tag.putInt("WallW", wallW);
+        tag.putInt("WallH", wallH);
+        tag.putInt("WallFacing", wallFacing);
     }
 }

@@ -24,15 +24,24 @@ public final class ZoneSelectPacket {
     public final int centerY;
     public final int centerZ;
     public final int radius;
-    /** 0 = 设置记录范围（区域）；1 = 设置投影范围（投影仪上的紫色立方体）。 */
+    /** 0 = 设置记录范围（区域）；1 = 设置投影范围（投影仪上的紫色立方体）；2 = 设置视频播放范围（一面墙）。 */
     public final int mode;
+    /** 阶段 95：播放范围（墙）的宽/高（格）与面向（0 南 / 1 北 / 2 东 / 3 西）。 */
+    public final int width;
+    public final int height;
+    public final int facing;
 
     public ZoneSelectPacket(long regionId, BlockPos projectorPos, int centerX, int centerY, int centerZ, int radius) {
-        this(regionId, projectorPos, centerX, centerY, centerZ, radius, 0);
+        this(regionId, projectorPos, centerX, centerY, centerZ, radius, 0, 0, 0, 0);
     }
 
     public ZoneSelectPacket(long regionId, BlockPos projectorPos, int centerX, int centerY, int centerZ, int radius,
                             int mode) {
+        this(regionId, projectorPos, centerX, centerY, centerZ, radius, mode, 0, 0, 0);
+    }
+
+    public ZoneSelectPacket(long regionId, BlockPos projectorPos, int centerX, int centerY, int centerZ, int radius,
+                            int mode, int width, int height, int facing) {
         this.mode = mode;
         this.regionId = regionId;
         this.projectorPos = projectorPos;
@@ -40,6 +49,9 @@ public final class ZoneSelectPacket {
         this.centerY = centerY;
         this.centerZ = centerZ;
         this.radius = radius;
+        this.width = width;
+        this.height = height;
+        this.facing = facing;
     }
 
     public static void encode(ZoneSelectPacket message, FriendlyByteBuf buffer) {
@@ -50,11 +62,15 @@ public final class ZoneSelectPacket {
         buffer.writeInt(message.centerZ);
         buffer.writeInt(message.radius);
         buffer.writeInt(message.mode);
+        buffer.writeInt(message.width);
+        buffer.writeInt(message.height);
+        buffer.writeInt(message.facing);
     }
 
     public static ZoneSelectPacket decode(FriendlyByteBuf buffer) {
         return new ZoneSelectPacket(buffer.readLong(), buffer.readBlockPos(), buffer.readInt(), buffer.readInt(),
-                buffer.readInt(), buffer.readInt(), buffer.readInt());
+                buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt(),
+                buffer.readInt());
     }
 
     public static void handle(ZoneSelectPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
@@ -66,6 +82,33 @@ public final class ZoneSelectPacket {
             }
             ServerState state = ServerState.getIfPresent(level.getServer());
             if (state == null) {
+                return;
+            }
+            if (message.mode == 2) {
+                // 阶段 95：设置视频播放范围（一面竖直的墙）——只改投影仪上的播放范围，不动记录/投影范围。
+                if (!PermissionManager.canManageRegions(sender)) {
+                    sender.displayClientMessage(Component.translatable("chronoecho.msg.no_permission"), false);
+                    return;
+                }
+                if (!(level.getBlockEntity(message.projectorPos)
+                        instanceof com.feiyu.chronoecho.block.ChronoDeviceBlockEntity be)) {
+                    return;
+                }
+                int w = Math.max(2, Math.min(32, message.width));
+                int h = Math.max(2, Math.min(24, message.height));
+                be.setVideoWall(message.centerX, message.centerY, message.centerZ, w, h, message.facing & 3);
+                com.feiyu.chronoecho.server.VideoActions.broadcast(level, state, be);
+                String dir = Component.translatable("chronoecho.gui.dir_" + switch (message.facing & 3) {
+                    case 0 -> "south";
+                    case 1 -> "north";
+                    case 2 -> "east";
+                    default -> "west";
+                }).getString();
+                sender.displayClientMessage(Component.translatable("chronoecho.msg.video_wall_set", w, h, dir), false);
+                DeviceScreenDataPacket data = DeviceActions.buildData(level, message.projectorPos, state);
+                if (data != null) {
+                    com.feiyu.chronoecho.network.NetworkHandler.sendToPlayer(sender, data);
+                }
                 return;
             }
             if (message.mode == 1) {

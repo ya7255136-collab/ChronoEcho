@@ -22,6 +22,7 @@ public final class ClientForgeEvents {
         if (event.phase == TickEvent.Phase.END) {
             ReplayClientController.get().tick();
             com.feiyu.chronoecho.client.replay.ProjectionClientManager.tick();
+            com.feiyu.chronoecho.client.video.VideoClientManager.tick();
             ReplayCameraController.get().tick(Minecraft.getInstance(), ReplayClientController.get());
             ReplayResumeState.noteTick(Minecraft.getInstance());
             ReplayResumeState.tick(Minecraft.getInstance());
@@ -48,11 +49,13 @@ public final class ClientForgeEvents {
         String serverKey = ReplayResumeState.lastServerKey();
         mc.execute(() -> ReplayResumeState.save(serverKey));
         com.feiyu.chronoecho.client.replay.ProjectionClientManager.clearAll();
+        com.feiyu.chronoecho.client.video.VideoClientManager.clearAll();
     }
 
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
         com.feiyu.chronoecho.client.replay.ProjectionClientManager.clearAll();
+        com.feiyu.chronoecho.client.video.VideoClientManager.clearAll();
         Minecraft.getInstance().execute(ReplayResumeState::beginRestore);
     }
 

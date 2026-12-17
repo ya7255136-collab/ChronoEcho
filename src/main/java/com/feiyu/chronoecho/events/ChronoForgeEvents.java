@@ -204,6 +204,7 @@ public final class ChronoForgeEvents {
             ServerState state = ServerState.getIfPresent(level.getServer());
             if (state != null) {
                 state.projections().onPlayerLoggedIn(serverPlayer);
+                com.feiyu.chronoecho.server.VideoActions.syncOnLogin(serverPlayer, state);
             }
         }
     }

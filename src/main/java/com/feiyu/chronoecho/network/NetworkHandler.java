@@ -82,6 +82,15 @@ public final class NetworkHandler {
                 ProjectionSettingsPacket::encode, ProjectionSettingsPacket::decode, ProjectionSettingsPacket::handle);
         CHANNEL.registerMessage(nextMessageId++, ProjectionStatePacket.class,
                 ProjectionStatePacket::encode, ProjectionStatePacket::decode, ProjectionStatePacket::handle);
+        // 阶段 95：视频播放（控制/状态）
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoActionPacket.class,
+                com.feiyu.chronoecho.network.packet.VideoActionPacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoActionPacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoActionPacket::handle);
+        CHANNEL.registerMessage(nextMessageId++, com.feiyu.chronoecho.network.packet.VideoSettingsPacket.class,
+                com.feiyu.chronoecho.network.packet.VideoSettingsPacket::encode,
+                com.feiyu.chronoecho.network.packet.VideoSettingsPacket::decode,
+                com.feiyu.chronoecho.network.packet.VideoSettingsPacket::handle);
     }
 
     public static void sendToPlayer(ServerPlayer player, Object message) {

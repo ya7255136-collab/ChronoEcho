@@ -31,6 +31,9 @@ public final class ZoneSelectMode {
     private static int initialCenterZ;
     private static int initialRadius;
     private static int radius;
+    private static int wallWidth = 8;
+    private static int wallHeight = 5;
+    private static int wallFacing = 1;
     private static int centerX;
     private static int centerY;
     private static int centerZ;
@@ -70,8 +73,21 @@ public final class ZoneSelectMode {
         push();
     }
 
+    /** 阶段 95：开始选“视频播放范围”（一面竖直的墙）。 */
+    public static void startWall(BlockPos projectorPos, int cx, int cy, int cz, int width, int height, int facing) {
+        start(0, projectorPos, cx, cy, cz, 1, 2);
+        ZoneSelectMode.wallWidth = Math.max(2, Math.min(32, width));
+        ZoneSelectMode.wallHeight = Math.max(2, Math.min(24, height));
+        ZoneSelectMode.wallFacing = facing & 3;
+        push();
+    }
+
     private static void push() {
-        ZoneSelectionRenderer.set(centerX, centerY, centerZ, radius, mode == 1);
+        if (mode == 2) {
+            ZoneSelectionRenderer.setWall(centerX, centerY, centerZ, wallWidth, wallHeight, wallFacing);
+        } else {
+            ZoneSelectionRenderer.set(centerX, centerY, centerZ, radius, mode == 1);
+        }
     }
 
     private static void clampCenter(Minecraft mc) {
@@ -91,22 +107,39 @@ public final class ZoneSelectMode {
             cancel();
             return;
         }
-        // 阶段 83/84/85：正方体默认在玩家前方（留 4 格间隙）、跟随玩家走位与视角（yaw + pitch）；底边在视线落点。
-        double yaw = Math.toRadians(mc.player.getYRot());
-        double pitch = Math.toRadians(mc.player.getXRot());
-        double dirX = -Math.sin(yaw) * Math.cos(pitch);
-        double dirY = -Math.sin(pitch);
-        double dirZ = Math.cos(yaw) * Math.cos(pitch);
-        double ahead = radius + 4;
-        // 阶段 85：玩家眼前（视线落点）= 正方体最下面 → 中心 = 落点 + (0, 半径, 0)。
-        double bottomX = mc.player.getX() + dirX * ahead;
-        double bottomY = mc.player.getEyeY() + dirY * ahead;
-        double bottomZ = mc.player.getZ() + dirZ * ahead;
-        centerX = (int) Math.floor(bottomX);
-        centerY = (int) Math.floor(bottomY) + radius;
-        centerZ = (int) Math.floor(bottomZ);
-        clampCenter(mc);
-        push();
+        if (mode == 2) {
+            // 阶段 95：视频播放范围（墙）——墙在玩家前方 6 格、在眼睛高度、面向玩家；朝向取玩家水平朝向的对面。
+            double yaw = Math.toRadians(mc.player.getYRot());
+            double dx = -Math.sin(yaw);
+            double dz = Math.cos(yaw);
+            centerX = (int) Math.floor(mc.player.getX() + dx * 6.0);
+            centerZ = (int) Math.floor(mc.player.getZ() + dz * 6.0);
+            centerY = (int) Math.floor(mc.player.getEyeY());
+            wallFacing = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 3 : 2) : (dz > 0 ? 1 : 0);
+            centerX = Math.max(projectorPos.getX() - MAX_OFFSET, Math.min(projectorPos.getX() + MAX_OFFSET, centerX));
+            centerZ = Math.max(projectorPos.getZ() - MAX_OFFSET, Math.min(projectorPos.getZ() + MAX_OFFSET, centerZ));
+            int lo = mc.level.getMinBuildHeight() + wallHeight / 2 + 1;
+            int hi = mc.level.getMaxBuildHeight() - wallHeight / 2 - 2;
+            centerY = Math.max(lo, Math.min(hi, centerY));
+            push();
+        } else {
+            // 阶段 83/84/85：正方体默认在玩家前方（留 4 格间隙）、跟随玩家走位与视角（yaw + pitch）；底边在视线落点。
+            double yaw = Math.toRadians(mc.player.getYRot());
+            double pitch = Math.toRadians(mc.player.getXRot());
+            double dirX = -Math.sin(yaw) * Math.cos(pitch);
+            double dirY = -Math.sin(pitch);
+            double dirZ = Math.cos(yaw) * Math.cos(pitch);
+            double ahead = radius + 4;
+            // 阶段 85：玩家眼前（视线落点）= 正方体最下面 → 中心 = 落点 + (0, 半径, 0)。
+            double bottomX = mc.player.getX() + dirX * ahead;
+            double bottomY = mc.player.getEyeY() + dirY * ahead;
+            double bottomZ = mc.player.getZ() + dirZ * ahead;
+            centerX = (int) Math.floor(bottomX);
+            centerY = (int) Math.floor(bottomY) + radius;
+            centerZ = (int) Math.floor(bottomZ);
+            clampCenter(mc);
+            push();
+        }
         long window = mc.getWindow().getWindow();
         boolean enter = InputConstants.isKeyDown(window, GLFW.GLFW_KEY_ENTER)
                 || InputConstants.isKeyDown(window, GLFW.GLFW_KEY_KP_ENTER);
@@ -128,6 +161,17 @@ public final class ZoneSelectMode {
         if (!active) {
             return false;
         }
+        if (mode == 2) {
+            // 阶段 95：滚轮 = 宽 ±2；Shift + 滚轮 = 高 ±2。
+            boolean shift = net.minecraft.client.gui.screens.Screen.hasShiftDown();
+            if (shift) {
+                wallHeight = Math.max(2, Math.min(24, wallHeight + (delta > 0 ? 2 : -2)));
+            } else {
+                wallWidth = Math.max(2, Math.min(32, wallWidth + (delta > 0 ? 2 : -2)));
+            }
+            push();
+            return true;
+        }
         if (delta > 0) {
             radius = Math.min(MAX_RADIUS, radius + 2);
         } else if (delta < 0) {
@@ -143,8 +187,13 @@ public final class ZoneSelectMode {
         }
         active = false;
         ZoneSelectionRenderer.clear();
-        NetworkHandler.sendToServer(new ZoneSelectPacket(regionId, projectorPos, centerX, centerY, centerZ, radius,
-                mode));
+        if (mode == 2) {
+            NetworkHandler.sendToServer(new ZoneSelectPacket(regionId, projectorPos, centerX, centerY, centerZ, 0,
+                    mode, wallWidth, wallHeight, wallFacing));
+        } else {
+            NetworkHandler.sendToServer(new ZoneSelectPacket(regionId, projectorPos, centerX, centerY, centerZ, radius,
+                    mode));
+        }
     }
 
     public static void cancel() {
@@ -159,10 +208,26 @@ public final class ZoneSelectMode {
         int w = graphics.guiWidth();
         int h = graphics.guiHeight();
         Component title = Component.translatable(mode == 1 ? "chronoecho.gui.zone_mode_title_proj"
-                : "chronoecho.gui.zone_mode_title");
+                : mode == 2 ? "chronoecho.gui.zone_mode_title_wall" : "chronoecho.gui.zone_mode_title");
         graphics.drawString(mc.font, title, w / 2 - mc.font.width(title) / 2, 6, mode == 1 ? 0xC070FF : 0x66E0FF);
         int x = 8;
         int y = 22;
+        if (mode == 2) {
+            String dir = Component.translatable("chronoecho.gui.dir_" + switch (wallFacing & 3) {
+                case 0 -> "south";
+                case 1 -> "north";
+                case 2 -> "east";
+                default -> "west";
+            }).getString();
+            graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_wall_size", wallWidth, wallHeight), x, y, 0xFFFFFF);
+            y += 11;
+            graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_wall_facing", dir), x, y, 0xC0C0C0);
+            y += 11;
+            graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_wall_center", centerX, centerY, centerZ), x, y, 0xC0C0C0);
+            graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_wall_hint1"), x, h - 31, 0xC0C0C0);
+            graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_wall_hint2"), x, h - 20, 0xA0A0A8);
+            return;
+        }
         graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_radius", radius), x, y, 0xFFFFFF);
         y += 11;
         graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_size",

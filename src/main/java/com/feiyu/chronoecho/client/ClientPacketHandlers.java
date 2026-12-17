@@ -115,4 +115,9 @@ public final class ClientPacketHandlers {
             controller.setBookmarks(message.bookmarks);
         }
     }
+
+    /** 阶段 95：视频播放状态（服务器广播）。 */
+    public static void onVideoSettings(com.feiyu.chronoecho.network.packet.VideoSettingsPacket message) {
+        com.feiyu.chronoecho.client.video.VideoClientManager.onSettings(message);
+    }
 }

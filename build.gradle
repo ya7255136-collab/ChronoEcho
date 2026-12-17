@@ -44,8 +44,24 @@ repositories {
     maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
 }
 
+configurations {
+    // 阶段 95：视频解码（JavaCV + FFmpeg 原生库，Windows x64）——只打包进模组 jar，不进编译主依赖树。
+    videoBundle
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    // 阶段 95：JavaCV / JavaCPP / FFmpeg（Windows x64 原生库）；打包进模组 jar（见 jar 任务）。
+    implementation('org.bytedeco:javacv:1.5.10') { transitive = false }
+    implementation('org.bytedeco:javacpp:1.5.10') { transitive = false }
+    implementation('org.bytedeco:javacpp:1.5.10:windows-x86_64') { transitive = false }
+    implementation('org.bytedeco:ffmpeg:6.1.1-1.5.10') { transitive = false }
+    implementation('org.bytedeco:ffmpeg:6.1.1-1.5.10:windows-x86_64') { transitive = false }
+    videoBundle 'org.bytedeco:javacv:1.5.10'
+    videoBundle 'org.bytedeco:javacpp:1.5.10'
+    videoBundle 'org.bytedeco:javacpp:1.5.10:windows-x86_64'
+    videoBundle 'org.bytedeco:ffmpeg:6.1.1-1.5.10'
+    videoBundle 'org.bytedeco:ffmpeg:6.1.1-1.5.10:windows-x86_64'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -65,5 +81,17 @@ tasks.withType(JavaCompile).configureEach {
 jar {
     manifest {
         attributes('MixinConfigs': 'chronoecho.mixins.json')
+    }
+    // 阶段 95：把 JavaCV/JavaCPP/FFmpeg（Windows x64）的类与原生库解进模组 jar。
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.videoBundle.collect { it.isDirectory() ? it : zipTree(it) } } {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.DSA'
+        exclude 'META-INF/*.RSA'
+        exclude 'META-INF/INDEX.LIST'
+        exclude 'META-INF/LICENSE*'
+        exclude 'META-INF/NOTICE*'
+        exclude 'module-info.class'
     }
 }

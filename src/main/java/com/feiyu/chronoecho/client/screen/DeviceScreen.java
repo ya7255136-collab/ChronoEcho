@@ -132,6 +132,11 @@ public final class DeviceScreen extends Screen {
                             ? "chronoecho.gui.device_proj_dir_reverse" : "chronoecho.gui.device_proj_dir_forward"),
                             button -> send(DeviceActionPacket.PROJECTOR_TOGGLE_REVERSE))
                     .bounds(left + 114, y4, 130, 20).build());
+            // 阶段 95：视频播放（在“播放范围（墙）”上放视频）。
+            addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.device_video"), button -> {
+                this.onClose();
+                net.minecraft.client.Minecraft.getInstance().setScreen(new VideoScreen(data));
+            }).bounds(left + 248, y4, 110, 20).build());
         } else if (data.type == DeviceScreenDataPacket.TYPE_STORAGE) {
             // 阶段 77：存储记录列表（每行右侧一个“删除”键）+ 翻页 + 清理/刷新/关闭。
             int pages = Math.max(1, (data.regions.size() + STORAGE_ROWS - 1) / STORAGE_ROWS);
