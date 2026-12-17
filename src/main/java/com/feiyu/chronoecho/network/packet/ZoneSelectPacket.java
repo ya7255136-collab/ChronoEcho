@@ -94,6 +94,12 @@ public final class ZoneSelectPacket {
                         instanceof com.feiyu.chronoecho.block.ChronoDeviceBlockEntity be)) {
                     return;
                 }
+                if (!level.getBlockState(new net.minecraft.core.BlockPos(message.centerX, message.centerY,
+                        message.centerZ)).isSolid()) {
+                    // 阶段 97：视频墙必须贴在一面墙（实心方块表面）上，不能悬空。
+                    sender.displayClientMessage(Component.translatable("chronoecho.msg.video_wall_no_block"), false);
+                    return;
+                }
                 int w = Math.max(2, Math.min(32, message.width));
                 int h = Math.max(2, Math.min(24, message.height));
                 be.setVideoWall(message.centerX, message.centerY, message.centerZ, w, h, message.facing & 3);

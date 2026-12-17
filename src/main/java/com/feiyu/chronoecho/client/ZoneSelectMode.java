@@ -34,6 +34,7 @@ public final class ZoneSelectMode {
     private static int wallWidth = 8;
     private static int wallHeight = 5;
     private static int wallFacing = 1;
+    private static boolean wallOnBlock;
     private static int centerX;
     private static int centerY;
     private static int centerZ;
@@ -108,19 +109,26 @@ public final class ZoneSelectMode {
             return;
         }
         if (mode == 2) {
-            // 阶段 95：视频播放范围（墙）——墙在玩家前方 6 格、在眼睛高度、面向玩家；朝向取玩家水平朝向的对面。
-            double yaw = Math.toRadians(mc.player.getYRot());
-            double dx = -Math.sin(yaw);
-            double dz = Math.cos(yaw);
-            centerX = (int) Math.floor(mc.player.getX() + dx * 6.0);
-            centerZ = (int) Math.floor(mc.player.getZ() + dz * 6.0);
-            centerY = (int) Math.floor(mc.player.getEyeY());
-            wallFacing = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 3 : 2) : (dz > 0 ? 1 : 0);
-            centerX = Math.max(projectorPos.getX() - MAX_OFFSET, Math.min(projectorPos.getX() + MAX_OFFSET, centerX));
-            centerZ = Math.max(projectorPos.getZ() - MAX_OFFSET, Math.min(projectorPos.getZ() + MAX_OFFSET, centerZ));
-            int lo = mc.level.getMinBuildHeight() + wallHeight / 2 + 1;
-            int hi = mc.level.getMaxBuildHeight() - wallHeight / 2 - 2;
-            centerY = Math.max(lo, Math.min(hi, centerY));
+            // 阶段 97：视频播放范围（墙）必须贴着一面“墙”——准星对着方块表面：中心 = 被指着的方块，朝向 = 那面墙的外法线。
+            net.minecraft.world.phys.Vec3 eye = mc.player.getEyePosition(1.0F);
+            net.minecraft.world.phys.Vec3 look = mc.player.getViewVector(1.0F);
+            net.minecraft.world.phys.Vec3 end = eye.add(look.scale(16.0));
+            net.minecraft.world.phys.BlockHitResult hit = mc.level.clip(new net.minecraft.world.level.ClipContext(eye, end,
+                    net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+            wallOnBlock = hit != null && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK;
+            if (wallOnBlock) {
+                centerX = hit.getBlockPos().getX();
+                centerY = hit.getBlockPos().getY();
+                centerZ = hit.getBlockPos().getZ();
+                wallFacing = switch (hit.getDirection()) {
+                    case SOUTH -> 0;
+                    case NORTH -> 1;
+                    case EAST -> 2;
+                    case WEST -> 3;
+                    default -> 1;
+                };
+            }
             push();
         } else {
             // 阶段 83/84/85：正方体默认在玩家前方（留 4 格间隙）、跟随玩家走位与视角（yaw + pitch）；底边在视线落点。
@@ -185,6 +193,10 @@ public final class ZoneSelectMode {
         if (!active) {
             return;
         }
+        if (mode == 2 && !wallOnBlock) {
+            // 阶段 97：没对着方块（空中）不能确定——视频墙要贴在方块表面。
+            return;
+        }
         active = false;
         ZoneSelectionRenderer.clear();
         if (mode == 2) {
@@ -213,6 +225,10 @@ public final class ZoneSelectMode {
         int x = 8;
         int y = 22;
         if (mode == 2) {
+            if (!wallOnBlock) {
+                graphics.drawString(mc.font, Component.translatable("chronoecho.gui.zone_wall_block_needed"), x, y, 0xFF7070);
+                y += 11;
+            }
             String dir = Component.translatable("chronoecho.gui.dir_" + switch (wallFacing & 3) {
                 case 0 -> "south";
                 case 1 -> "north";

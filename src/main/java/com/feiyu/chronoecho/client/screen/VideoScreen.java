@@ -70,8 +70,11 @@ public final class VideoScreen extends Screen {
         VideoClientManager.State state = VideoClientManager.get(data.pos);
         for (int i = 0; i < ROWS && this.page * ROWS + i < files.size(); i++) {
             String name = files.get(this.page * ROWS + i);
-            addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_play"),
-                            b -> NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.PLAY, name)))
+            addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_play"), b -> {
+                        NetworkHandler.sendToServer(new VideoActionPacket(data.pos, VideoActionPacket.PLAY, name));
+                        // 阶段 97：点“播放”后关闭界面——界面开着时人物不能动，关掉后可以边走边看墙上的视频。
+                        this.onClose();
+                    })
                     .bounds(left + 246, top + 66 + i * 16, 40, 14).build());
             // 阶段 96：从视频列表里删除（本地文件）。
             addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_delete"),

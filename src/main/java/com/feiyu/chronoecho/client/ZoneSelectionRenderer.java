@@ -47,22 +47,24 @@ public final class ZoneSelectionRenderer {
 
     /** 阶段 95：视频播放范围（一面墙）——按中心/宽高/面向算出一个很薄的方框。 */
     public static void setWall(int cx, int cy, int cz, int w, int h, int facing) {
-        double c = 0.5;
         double x = cx + 0.5;
         double y = cy + 0.5;
         double z = cz + 0.5;
         double halfW = w / 2.0;
         double halfH = h / 2.0;
+        // 阶段 97：墙贴在中心方块的那一面（方块表面）。
         if ((facing & 3) == 0 || (facing & 3) == 1) {
+            double planeZ = (facing & 3) == 0 ? cz + 1.0 : cz;
             selMinX = x - halfW;
             selMaxX = x + halfW;
-            selMinZ = z - 0.03;
-            selMaxZ = z + 0.03;
+            selMinZ = planeZ - 0.03;
+            selMaxZ = planeZ + 0.03;
         } else {
+            double planeX = (facing & 3) == 2 ? cx + 1.0 : cx;
             selMinZ = z - halfW;
             selMaxZ = z + halfW;
-            selMinX = x - 0.03;
-            selMaxX = x + 0.03;
+            selMinX = planeX - 0.03;
+            selMaxX = planeX + 0.03;
         }
         selMinY = y - halfH;
         selMaxY = y + halfH;

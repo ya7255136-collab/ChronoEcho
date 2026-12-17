@@ -265,18 +265,19 @@ public final class VideoClientManager {
         double rz;
         double nx;
         double nz;
+        // 阶段 97：视频墙贴在中心方块的那一面（方块表面）。
         switch (s.wallFacing & 3) {
-            case 0 -> { // 面向 +Z（南）
-                rx = 1; rz = 0; nx = 0; nz = 1;
+            case 0 -> { // 面向 +Z（南）：方块南面
+                rx = 1; rz = 0; nx = 0; nz = 1; cx = s.wallCx + 0.5; cz = s.wallCz + 1.0;
             }
-            case 1 -> { // 面向 -Z（北）
-                rx = -1; rz = 0; nx = 0; nz = -1;
+            case 1 -> { // 面向 -Z（北）：方块北面
+                rx = -1; rz = 0; nx = 0; nz = -1; cx = s.wallCx + 0.5; cz = s.wallCz + 0.0;
             }
-            case 2 -> { // 面向 +X（东）
-                rx = 0; rz = -1; nx = 1; nz = 0;
+            case 2 -> { // 面向 +X（东）：方块东面
+                rx = 0; rz = -1; nx = 1; nz = 0; cx = s.wallCx + 1.0; cz = s.wallCz + 0.5;
             }
-            default -> { // 面向 -X（西）
-                rx = 0; rz = 1; nx = -1; nz = 0;
+            default -> { // 面向 -X（西）：方块西面
+                rx = 0; rz = 1; nx = -1; nz = 0; cx = s.wallCx + 0.0; cz = s.wallCz + 0.5;
             }
         }
         // 往面向的一侧偏 0.02 格，避免和正好在同一平面的方块重叠闪烁。

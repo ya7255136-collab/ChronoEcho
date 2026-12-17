@@ -348,5 +348,7 @@
   "chronoecho.gui.video_open_folder": "Open Folder",
   "chronoecho.gui.video_delete": "Delete",
   "chronoecho.gui.video_deleted": "Deleted: %s",
-  "chronoecho.gui.video_delete_failed": "Delete failed (may be playing): %s"
+  "chronoecho.gui.video_delete_failed": "Delete failed (may be playing): %s",
+  "chronoecho.gui.zone_wall_block_needed": "Aim at a block surface (the video wall must be attached to a wall)",
+  "chronoecho.msg.video_wall_no_block": "The video wall must be attached to blocks: aim at a wall and select again"
 }

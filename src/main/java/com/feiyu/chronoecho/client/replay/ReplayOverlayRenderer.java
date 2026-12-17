@@ -110,7 +110,8 @@ public final class ReplayOverlayRenderer {
             return;
         }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
-            if (ReplayCameraController.get().isEntitiesEnabled()) {
+            // 阶段 97：被动投影永远显示实体/方块——不要被回放终端的“方块/实体”开关（会被 ReplayResumeState 记住）影响。
+            if (controller.isProjectionOnly() || ReplayCameraController.get().isEntitiesEnabled()) {
                 // 阶段 82：被动投影默认按“原样”显示（投影透明度 100% = 不透明实体）；投影透明度调低才半透明。
                 float entityAlpha = controller.isProjectionOnly()
                         ? Math.max(0.05F, controller.getProjectionAlphaScale())
@@ -121,7 +122,7 @@ public final class ReplayOverlayRenderer {
                 renderPlayerOutlines(event, mc, controller);
             }
         } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-            if (ReplayCameraController.get().isBlocksEnabled()) {
+            if (controller.isProjectionOnly() || ReplayCameraController.get().isBlocksEnabled()) {
                 if (controller.isProjectionOnly()) {
                     // 阶段 80/82：投影按录制时的“原样”显示整个区域（包括没变化的环境）；差异方块再补一遍（内部变化也能看到）。
                     renderProjectionHologram(event, mc, controller);

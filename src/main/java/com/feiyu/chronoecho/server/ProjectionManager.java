@@ -351,7 +351,9 @@ public final class ProjectionManager {
         // 不设时间上限；播到终点就自动停（关投影仪 + 通知客户端清掉投影方块）。
         long lastRecorded = region != null && region.lastRecordedAt() > 0L ? region.lastRecordedAt()
                 : (region != null ? region.createdAt() : now);
-        e.loopEnd = Math.max(e.loopStart + 20L, Math.min(now - 20L, lastRecorded));
+        // 阶段 97：停录区域的“最后录到”可能早于最新快照（甚至几乎没有内容）→ 一轮至少 10 秒，避免投影一闪就结束。
+        long end = Math.min(now - 20L, Math.max(lastRecorded, e.loopStart + 200L));
+        e.loopEnd = Math.max(e.loopStart + 20L, end);
         e.started = true;
     }
 

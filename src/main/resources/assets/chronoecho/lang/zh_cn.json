@@ -348,5 +348,7 @@
   "chronoecho.gui.video_open_folder": "打开文件夹",
   "chronoecho.gui.video_delete": "删除",
   "chronoecho.gui.video_deleted": "已删除：%s",
-  "chronoecho.gui.video_delete_failed": "删除失败（可能正在播放）：%s"
+  "chronoecho.gui.video_delete_failed": "删除失败（可能正在播放）：%s",
+  "chronoecho.gui.zone_wall_block_needed": "请用准星对准方块表面（视频墙要贴在一面墙上）",
+  "chronoecho.msg.video_wall_no_block": "视频播放范围需要贴着方块：请用准星对准一面墙再选"
 }
