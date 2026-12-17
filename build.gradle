@@ -63,6 +63,15 @@ dependencies {
     videoBundle 'org.bytedeco:javacpp:1.5.10:windows-x86_64'
     videoBundle 'org.bytedeco:ffmpeg:6.1.1-1.5.10'
     videoBundle 'org.bytedeco:ffmpeg:6.1.1-1.5.10:windows-x86_64'
+    // 开发环境（runClient）里 mod 的类由 ModuleClassLoader 加载，看不到普通 implementation 依赖：
+    // 用 ForgeGradle 的 minecraftLibrary 把这些库放进开发运行时的类路径（发布 jar 仍靠 videoBundle 解进模组 jar）。
+    // 注意：这些 jar 去掉了 module-info（原版 javacv 的 module-info requires javafx.graphics，模块路径上会 FindException）。
+    // 由 tools/strip_mods.py 生成到 run/devlibs/。
+    minecraftLibrary files('run/devlibs/javacv-1.5.10.jar')
+    minecraftLibrary files('run/devlibs/javacpp-1.5.10.jar')
+    minecraftLibrary files('run/devlibs/javacpp-1.5.10-windows-x86_64.jar')
+    minecraftLibrary files('run/devlibs/ffmpeg-6.1.1-1.5.10.jar')
+    minecraftLibrary files('run/devlibs/ffmpeg-6.1.1-1.5.10-windows-x86_64.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

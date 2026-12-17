@@ -244,7 +244,7 @@ public final class VideoClientManager {
                         GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL11.GL_CLAMP);
                         frame.rewind();
                         IntBuffer ints = frame.order(ByteOrder.nativeOrder()).asIntBuffer();
-                        GlStateManager._texImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA, w, h, 0, GL11.GL_RGBA,
+                        GlStateManager._texImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA8, w, h, 0, GL11.GL_RGBA,
                                 GL11.GL_UNSIGNED_BYTE, ints);
                         s.uploadedSeq = seq;
                         s.texW = w;
