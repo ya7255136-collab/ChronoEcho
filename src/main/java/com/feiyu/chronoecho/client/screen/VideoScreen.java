@@ -116,6 +116,18 @@ public final class VideoScreen extends Screen {
                 .bounds(left + 224, yb + 24, 54, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.region_back"), b -> this.onClose())
                 .bounds(left + 284, yb + 24, 54, 20).build());
+        // 阶段 96：投影仪里也能直接打开视频文件夹（拖文件进去）和进视频管理（列表删除/刷新）。
+        addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_open_folder"), b -> {
+            java.io.File dir = VideoClientManager.videosDir();
+            dir.mkdirs();
+            try {
+                net.minecraft.Util.getPlatform().openFile(dir);
+            } catch (Throwable ignored) {
+            }
+        }).bounds(left, yb + 48, 96, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_pause_library"), b ->
+                net.minecraft.client.Minecraft.getInstance().setScreen(new VideoLibraryScreen(data)))
+                .bounds(left + 100, yb + 48, 96, 20).build());
     }
 
     @Override

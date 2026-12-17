@@ -24,8 +24,17 @@ public final class VideoLibraryScreen extends Screen {
     private String notice = "";
     private int page;
 
+    /** 从暂停菜单打开（没有投影仪上下文）。 */
     public VideoLibraryScreen() {
+        this(null);
+    }
+
+    /** 从投影仪的“视频播放”界面打开：返回时回到该投影仪的 VideoScreen。 */
+    private final com.feiyu.chronoecho.network.packet.DeviceScreenDataPacket data;
+
+    public VideoLibraryScreen(com.feiyu.chronoecho.network.packet.DeviceScreenDataPacket data) {
         super(Component.translatable("chronoecho.gui.video_library_title"));
+        this.data = data;
     }
 
     private int left() {
@@ -82,8 +91,13 @@ public final class VideoLibraryScreen extends Screen {
         }).bounds(left + 148, yb, 44, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.video_refresh"), b -> this.rebuildWidgets())
                 .bounds(left + 196, yb, 54, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.region_back"), b -> this.onClose())
-                .bounds(left + 254, yb, 56, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("chronoecho.gui.region_back"), b -> {
+            if (this.data != null) {
+                net.minecraft.client.Minecraft.getInstance().setScreen(new VideoScreen(this.data));
+            } else {
+                this.onClose();
+            }
+        }).bounds(left + 254, yb, 56, 20).build());
     }
 
     private void openFolder() {
