@@ -7,6 +7,8 @@ import com.feiyu.chronoecho.region.RegionManager;
 import com.feiyu.chronoecho.region.RegionRecord;
 import com.feiyu.chronoecho.region.RegionState;
 import com.feiyu.chronoecho.server.ServerState;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -50,6 +52,11 @@ public final class EntitySampler {
     private final Map<UUID, Integer> lastPose = new HashMap<>();
     /** 每个玩家上一次记录的背包槽位签名（阶段 46），用于只在变化时发出 PLAYER_INVENTORY。 */
     private final Map<UUID, String> lastInventory = new HashMap<>();
+    /** 阶段 99：每个实体上一次记录的 NBT 字节哈希（位置/运动等已去掉），用于只在变化时发出 ENTITY_NBT。 */
+    private final Map<UUID, Integer> lastEntityNbt = new HashMap<>();
+    private static final String[] VOLATILE_NBT_KEYS = { "Pos", "Motion", "Rotation", "UUID", "FallDistance", "Fire",
+            "Air", "OnGround", "PortalCooldown", "HurtTime", "DeathTime", "TicksFrozen", "HurtByTimestamp", "Brain",
+            "Passengers", "Sleeping", "SleepingX", "SleepingY", "SleepingZ", "Leash" };
 
     public EntitySampler(ServerState state) {
         this.state = state;
@@ -113,6 +120,33 @@ public final class EntitySampler {
                         entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                 state.emit(level.dimension(), gameTime, EventType.ENTITY_SAMPLE,
                         Mth.floor(entity.getX()), Mth.floor(entity.getY()), Mth.floor(entity.getZ()), payload);
+                // 阶段 99：同时采样实体 NBT（去位置/运动等易变字段）——模组实体的自定义状态（缩放、充能、动画……）
+                // 靠它带给回放幽灵；只在 NBT 变化时记一条 ENTITY_NBT。
+                try {
+                    CompoundTag nbt = entity.saveWithoutId(new CompoundTag());
+                    for (String volatileKey : VOLATILE_NBT_KEYS) {
+                        nbt.remove(volatileKey);
+                    }
+                    if (entity instanceof ServerPlayer) {
+                        nbt.remove("Inventory");
+                        nbt.remove("EnderItems");
+                        nbt.remove("recipeBook");
+                    }
+                    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                    try (DataOutputStream out = new DataOutputStream(bos)) {
+                        NbtIo.write(nbt, out);
+                    }
+                    byte[] bytes = bos.toByteArray();
+                    int hash = Arrays.hashCode(bytes);
+                    Integer previousNbt = lastEntityNbt.get(entity.getUUID());
+                    if (previousNbt == null || previousNbt != hash) {
+                        lastEntityNbt.put(entity.getUUID(), hash);
+                        state.emit(level.dimension(), gameTime, EventType.ENTITY_NBT,
+                                Mth.floor(entity.getX()), Mth.floor(entity.getY()), Mth.floor(entity.getZ()),
+                                EventPayloads.entityNbt(entity.getUUID(), bytes));
+                    }
+                } catch (Throwable ignored) {
+                }
             }
             // 已从世界消失的实体由 EntityLeaveLevelEvent 负责；这里只清理字典，避免无限增长。
             known.keySet().removeIf(uuid -> !seenEntities.contains(uuid));

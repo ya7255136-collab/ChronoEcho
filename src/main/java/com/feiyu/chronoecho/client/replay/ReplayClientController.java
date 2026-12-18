@@ -22,9 +22,13 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -1188,6 +1192,62 @@ public final class ReplayClientController {
         this.cachedDiffs = diffList();
         this.diffTime = time;
         return this.cachedDiffs;
+    }
+
+    /**
+     * 阶段 99：重建 time 时刻的方块实体数据（pos -> NBT 字节）。
+     * 基线来自录制的 BE_SET 事件；方块被替换/破坏（BLOCK_SET）则清掉该位置；之后的新 BE_SET 再补上。
+     */
+    public Map<BlockPos, byte[]> blockEntitiesAt(double time) {
+        Map<BlockPos, byte[]> map = new LinkedHashMap<>();
+        for (ChronoEvent event : this.events) {
+            if (event.gameTime() > time) {
+                break;
+            }
+            if (event.type() == EventType.BE_SET) {
+                try {
+                    EventPayloads.BeSet be = EventPayloads.decodeBeSet(event.data());
+                    BlockPos pos = BlockPos.of(be.pos());
+                    if (be.nbt().length == 0) {
+                        map.remove(pos);
+                    } else {
+                        map.put(pos, be.nbt());
+                    }
+                } catch (RuntimeException ignored) {
+                }
+            } else if (event.type() == EventType.BLOCK_SET) {
+                map.remove(new BlockPos(event.x(), event.y(), event.z()));
+            }
+        }
+        return map;
+    }
+
+    private double ghostNbtCacheTime = Double.NaN;
+    private Map<UUID, byte[]> ghostNbtCache = new HashMap<>();
+
+    /**
+     * 阶段 99：某实体在 time 时刻最新的 NBT（去掉位置/运动等易变字段）——模组实体的自定义状态。
+     * 回放/投影的幽灵实体会用 {@code entity.load(nbt)} 还原它（缩放、充能、动画态……）。
+     */
+    public byte[] ghostNbtAt(UUID uuid, double time) {
+        if (Double.isNaN(this.ghostNbtCacheTime) || Math.abs(this.ghostNbtCacheTime - time) > 0.001) {
+            Map<UUID, byte[]> map = new HashMap<>();
+            for (ChronoEvent event : this.events) {
+                if (event.gameTime() > time) {
+                    break;
+                }
+                if (event.type() == EventType.ENTITY_NBT) {
+                    try {
+                        EventPayloads.EntityNbt nbt = EventPayloads.decodeEntityNbt(event.data());
+                        map.put(nbt.uuid(), nbt.nbt());
+                    } catch (RuntimeException ignored) {
+                    }
+                }
+            }
+            this.ghostNbtCache = map;
+            this.ghostNbtCacheTime = time;
+        }
+        return this.ghostNbtCache.get(uuid);
     }
 
     private List<BlockDiff> diffList() {

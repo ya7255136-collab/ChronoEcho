@@ -24,6 +24,8 @@ public enum EventType {
     PLAYER_INVENTORY(35),
     /** 阶段 57：模组实体适配器报告的附加状态文本（变化时记录）。 */
     ENTITY_EXTRA(36),
+    /** 阶段 99：实体 NBT（去掉位置/运动等易变字段）：把模组实体的自定义状态（缩放/充能/动画……）带进回放幽灵。 */
+    ENTITY_NBT(37),
     ITEM_SPAWN(40),
     ITEM_SAMPLE(41),
     ITEM_COUNT(42),
@@ -32,6 +34,8 @@ public enum EventType {
     CONTAINER_SLOT(50),
     CONTAINER_OPEN(51),
     CONTAINER_CLOSE(52),
+    /** 阶段 99：方块实体（BlockEntity）NBT 变化：模组机器/箱子等的数据；回放/投影端还原给它的渲染器。 */
+    BE_SET(70),
     EXPLOSION(60),
     LIGHTNING(61);
 

@@ -2,6 +2,7 @@ package com.feiyu.chronoecho.server;
 
 import com.feiyu.chronoecho.capture.BlockStateTracker;
 import com.feiyu.chronoecho.capture.AdapterSampler;
+import com.feiyu.chronoecho.capture.BlockEntitySampler;
 import com.feiyu.chronoecho.capture.EntitySampler;
 import com.feiyu.chronoecho.event.ChronoEvent;
 import com.feiyu.chronoecho.event.EventPayloads;
@@ -52,6 +53,7 @@ public final class ServerState {
     private final ItemRecorder itemRecorder;
     private final ContainerRecorder containerRecorder;
     private final AdapterSampler adapterSampler;
+    private final BlockEntitySampler blockEntitySampler;
     private final EnvironmentRecorder environmentRecorder;
     private final CoverageTracker coverage;
     private final SnapshotService snapshots;
@@ -70,6 +72,7 @@ public final class ServerState {
         this.itemRecorder = new ItemRecorder(this);
         this.containerRecorder = new ContainerRecorder(this);
         this.adapterSampler = new AdapterSampler(this);
+        this.blockEntitySampler = new BlockEntitySampler(this);
         this.environmentRecorder = new EnvironmentRecorder(this);
         this.coverage = new CoverageTracker(this);
         this.snapshots = new SnapshotService(this);
@@ -97,6 +100,7 @@ public final class ServerState {
             state.projections.saveNow();
             state.coverage.onServerStopping();
             state.adapterSampler.clear();
+            state.blockEntitySampler.clear();
             state.snapshots.close();
             state.logs.close();
         }
@@ -114,6 +118,7 @@ public final class ServerState {
     public ItemRecorder itemRecorder() { return itemRecorder; }
     public ContainerRecorder containerRecorder() { return containerRecorder; }
     public AdapterSampler adapterSampler() { return adapterSampler; }
+    public BlockEntitySampler blockEntitySampler() { return blockEntitySampler; }
     public EnvironmentRecorder environmentRecorder() { return environmentRecorder; }
     public CoverageTracker coverage() { return coverage; }
     public SnapshotService snapshots() { return snapshots; }
@@ -128,6 +133,7 @@ public final class ServerState {
         coverage.tick();
         entitySampler.tick();
         adapterSampler.tick();
+        blockEntitySampler.tick();
         snapshots.tick();
         quota.tick();
         projections.tick();

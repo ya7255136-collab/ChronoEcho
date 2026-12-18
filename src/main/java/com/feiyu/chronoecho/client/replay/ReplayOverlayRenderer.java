@@ -13,9 +13,14 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -35,7 +40,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -59,6 +67,8 @@ import java.util.UUID;
 public final class ReplayOverlayRenderer {
     // 阶段 75：多投影——幽灵实体缓存/动画时钟按控制器分开（key 前缀 = 控制器身份），互不干扰。
     private static final Map<String, Entity> GHOST_ENTITIES = new HashMap<>();
+    /** 阶段 99：每个幽灵已应用过的实体 NBT 哈希（变化时才重新 load）。 */
+    private static final Map<String, Integer> GHOST_NBT_HASH = new HashMap<>();
     private static final Logger LOGGER = LogManager.getLogger("ChronoEcho");
     private static final Set<String> LOGGED_RENDER_FAILURES = new HashSet<>();
     private static final Map<Integer, double[]> ANIM_STATE = new HashMap<>();
@@ -309,6 +319,51 @@ public final class ReplayOverlayRenderer {
                     OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
         }
+
+        // 阶段 99：按记录还原方块实体，交给它自己的渲染器（BER）画——模组机器/箱子的内容（能量、流体、物品、机器状态）。
+        Map<BlockPos, byte[]> beMap = controller.blockEntitiesAt(blockPlayhead);
+        if (!beMap.isEmpty()) {
+            Map<BlockPos, BlockState> stateByPos = new HashMap<>();
+            for (ReplayClientController.BlockDiff diff : diffs) {
+                stateByPos.put(diff.pos(), diff.state());
+            }
+            BlockEntityRenderDispatcher beDispatcher = mc.getBlockEntityRenderDispatcher();
+            for (Map.Entry<BlockPos, byte[]> entry : beMap.entrySet()) {
+                BlockPos pos = entry.getKey();
+                BlockState state = stateByPos.get(pos);
+                if (state == null || state.isAir() || !state.hasBlockEntity()) {
+                    continue;
+                }
+                int tx = pos.getX() + offX;
+                int ty = pos.getY() + offY;
+                int tz = pos.getZ() + offZ;
+                if (!controller.isWithinProjection(tx + 0.5, ty + 0.5, tz + 0.5)) {
+                    continue;
+                }
+                if (!blockRegionCovered && !controller.isChunkCovered(pos.getX() + 0.5, pos.getZ() + 0.5, blockPlayhead)) {
+                    continue;
+                }
+                BlockEntity be = BlockEntityCache.get(pos, state, entry.getValue());
+                if (be == null) {
+                    continue;
+                }
+                BlockEntityRenderer<BlockEntity> beRenderer = beDispatcher.getRenderer(be);
+                if (beRenderer == null) {
+                    continue;
+                }
+                try {
+                    be.setLevel(mc.level);
+                    poseStack.pushPose();
+                    poseStack.translate(tx - camera.x, ty - camera.y, tz - camera.z);
+                    growProjectedBlock(poseStack);
+                    int packedLight = LevelRenderer.getLightColor(mc.level, new BlockPos(tx, ty, tz));
+                    beRenderer.render(be, event.getPartialTick(), poseStack, buffers, packedLight, OverlayTexture.NO_OVERLAY);
+                    poseStack.popPose();
+                } catch (Throwable ignored) {
+                    poseStack.popPose();
+                }
+            }
+        }
         if (translucent) {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
             buffers.endBatch(RenderType.translucent());
@@ -439,6 +494,22 @@ public final class ReplayOverlayRenderer {
                     if (entity instanceof RemotePlayer ghostPlayer) {
                         applyPlayerGear(ghostPlayer, ghost.gear());
                     }
+                    // 阶段 99：把实体 NBT（模组实体的自定义状态）还原到幽灵上（只在变化时 load）。
+                    byte[] ghostNbt = controller.ghostNbtAt(ghost.uuid(), ghostPlayhead);
+                    if (ghostNbt != null) {
+                        int nbtHash = Arrays.hashCode(ghostNbt);
+                        Integer appliedHash = GHOST_NBT_HASH.get(gk);
+                        if (appliedHash == null || appliedHash != nbtHash) {
+                            try {
+                                CompoundTag tag = NbtIo.read(new DataInputStream(new ByteArrayInputStream(ghostNbt)));
+                                if (tag != null) {
+                                    entity.load(tag);
+                                    GHOST_NBT_HASH.put(gk, nbtHash);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    }
                     if (entity instanceof LivingEntity living) {
                         living.yBodyRotO = ghost.yaw();
                         living.yHeadRotO = ghost.yaw();
@@ -504,6 +575,7 @@ public final class ReplayOverlayRenderer {
             }
         }
         GHOST_ENTITIES.keySet().removeIf(key -> key.startsWith(ck + ":") && !seen.contains(key));
+        GHOST_NBT_HASH.keySet().removeIf(key -> key.startsWith(ck + ":") && !seen.contains(key));
         buffers.endBatch();
     }
 
@@ -787,5 +859,31 @@ public final class ReplayOverlayRenderer {
         }
         state[0] = playhead;
         return steps;
+    }
+
+    /** 阶段 99：方块实体 NBT → BlockEntity 实例缓存（按 pos + NBT 哈希 + 当前方块状态）。 */
+    private static final class BlockEntityCache {
+        private static final Map<Long, Object[]> CACHE = new HashMap<>();
+
+        static BlockEntity get(BlockPos pos, BlockState state, byte[] nbt) {
+            int hash = Arrays.hashCode(nbt);
+            Object[] old = CACHE.get(pos.asLong());
+            if (old != null && (Integer) old[0] == hash && old[1] == state) {
+                return (BlockEntity) old[2];
+            }
+            BlockEntity be = null;
+            try {
+                CompoundTag tag = NbtIo.read(new DataInputStream(new ByteArrayInputStream(nbt)));
+                if (tag != null) {
+                    be = BlockEntity.loadStatic(pos, state, tag);
+                }
+            } catch (Throwable ignored) {
+            }
+            if (CACHE.size() > 4096) {
+                CACHE.clear();
+            }
+            CACHE.put(pos.asLong(), new Object[]{hash, state, be});
+            return be;
+        }
     }
 }

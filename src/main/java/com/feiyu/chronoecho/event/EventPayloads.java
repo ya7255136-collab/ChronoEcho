@@ -81,6 +81,23 @@ public final class EventPayloads {
         });
     }
 
+    // 阶段 99：方块实体 NBT / 实体 NBT（NbtIo 写出的字节，整体由历史段压缩）
+    public static byte[] beSet(long pos, byte[] nbt) {
+        return write(out -> {
+            out.writeLong(pos);
+            out.writeInt(nbt.length);
+            out.write(nbt);
+        });
+    }
+
+    public static byte[] entityNbt(UUID uuid, byte[] nbt) {
+        return write(out -> {
+            writeUuid(out, uuid);
+            out.writeInt(nbt.length);
+            out.write(nbt);
+        });
+    }
+
     public static byte[] hurt(UUID target, float amount, @Nullable UUID source) {
         return write(out -> {
             writeUuid(out, target);
@@ -453,6 +470,32 @@ public final class EventPayloads {
             return new BlockSet(in.readInt(), in.readInt(), readNullableUuid(in));
         } catch (IOException e) {
             throw new IllegalStateException("bad block set payload", e);
+        }
+    }
+
+    public record BeSet(long pos, byte[] nbt) {
+    }
+
+    public record EntityNbt(UUID uuid, byte[] nbt) {
+    }
+
+    public static BeSet decodeBeSet(byte[] data) {
+        try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(data))) {
+            long pos = in.readLong();
+            int len = in.readInt();
+            return new BeSet(pos, in.readNBytes(len));
+        } catch (IOException e) {
+            throw new IllegalStateException("bad be set payload", e);
+        }
+    }
+
+    public static EntityNbt decodeEntityNbt(byte[] data) {
+        try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(data))) {
+            UUID uuid = readUuid(in);
+            int len = in.readInt();
+            return new EntityNbt(uuid, in.readNBytes(len));
+        } catch (IOException e) {
+            throw new IllegalStateException("bad entity nbt payload", e);
         }
     }
 
